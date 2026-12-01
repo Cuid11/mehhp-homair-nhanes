@@ -168,16 +168,21 @@ A("")
 A("MEHHP (URXMHH, 99.4% detection) is included as a positive control; ROS imputation should leave its estimate essentially unchanged.")
 A("")
 
-A("## Table S14. S14 — paired bootstrap test of the mixture-effect difference (Δψ = ψ_DEHP subset − ψ_all-13 phthalates, B=500, unweighted)")
+A("## Table S14. S14 — paired bootstrap test of the mixture-effect difference (Δψ = ψ_DEHP subset − ψ_all-13 phthalates, B=500)")
 A("")
-dp = pd.read_csv(SENS / "S14_delta_psi_bootstrap.csv")
-A("| Item | Point | 95% bootstrap CI | Note |")
-A("|---|---|---|---|")
 lab = {"psi_DEHP_subset": "ψ, DEHP subset", "psi_all13_phthalate": "ψ, all-13 phthalates", "delta_psi": "Δψ (difference)"}
-for _, r in dp.iterrows():
-    A(f"| {lab.get(r['item'], r['item'])} | {r.point:+.4f} | {r.ci_low:+.4f} to {r.ci_high:+.4f} | {r['note'] if pd.notna(r['note']) else ''} |")
-A("")
-A("B=500 paired bootstrap resamples; one-sided test of Δψ>0; CI from the percentile bootstrap. Point estimates differ slightly from the main-text values (B=1000) owing to bootstrap resampling variability.")
+for tag, ttl in [("unweighted", "Unweighted (primary)"), ("weighted", "Survey-weighted")]:
+    dp = pd.read_csv(SENS / f"S14_delta_psi_bootstrap_{tag}.csv")
+    A(f"**{ttl}**")
+    A("")
+    A("| Item | Point | 95% bootstrap CI | One-sided p | Two-sided p |")
+    A("|---|---|---|---|---|")
+    for _, r in dp.iterrows():
+        p1 = f"{r.p_one_sided:.3f}" if pd.notna(r.p_one_sided) else ""
+        p2 = f"{r.p_two_sided:.3f}" if pd.notna(r.p_two_sided) else ""
+        A(f"| {lab.get(r['item'], r['item'])} | {r.point:+.4f} | {r.ci_low:+.4f} to {r.ci_high:+.4f} | {p1} | {p2} |")
+    A("")
+A("B=500 paired bootstrap resamples per version; CI from the percentile bootstrap; two-sided p = 2 × min(P(Δ≤0), P(Δ≥0)). In the unweighted version Δψ=+0.067 (two-sided p=0.056); the survey-weighted version is smaller (Δψ=+0.018, two-sided p=0.70), so the pooled-vs-resolved contrast is interpreted as suggestive. Point estimates differ slightly from the main-text values (B=1000) owing to bootstrap resampling variability.")
 A("")
 
 A("## Table S15. S15 — creatinine-corrected concentrations (μg/g creatinine, log) as exposures, survey-weighted")
@@ -204,9 +209,47 @@ if _os.path.exists(SENS / "S11_BKMR_PIP.csv"):
     A("BKMR is unweighted (the bkmr package does not accept sampling weights) and serves as a non-linearity/interaction sensitivity analysis.")
     A("")
 
+# --- P4/P6/P3 elevation tables (2026-12-01) ---
+NTS = ROOT2 / "nhanes_matrix_out" / "sensitivity"
+for md_name in ["TableS16_chembl_potency_vs_exposure.md",
+                "TableS17_cisMR_T2D.md",
+                "TableS18_liver_celltype.md",
+                "TableS19_replication_2005_2010.md",
+                "TableS20_ml_early_IR.md",
+                "TableS21_evalue.md",
+                "TableS22_ml_dehp_only.md",
+                "TableS23_ml_continuous.md",
+                "TableS24_cisMR_MAGIC_FI.md",
+                "TableS25_attenuation_correction.md",
+                "TableS26_phthalate_spearman.md",
+                "TableS27_trio_qgcomp.md",
+                "TableS28_hidetection_qgcomp.md"]:
+    p = NTS / md_name
+    if _os.path.exists(p):
+        A("")
+        A(p.read_text(encoding="utf-8"))
+        A("")
+
 A("## Supplementary Figure S1")
 A("")
 A("Subgroup associations of MEHHP with log HOMA-IR (forest plot; see main text Figure Legends). File: `figures/FigS1_subgroup_forest.png`.")
+A("")
+A("## Supplementary Figure S2")
+A("")
+A("Machine-learning layer for early insulin resistance (HOMA-IR > 2.6; LightGBM, nested cross-validation). "
+  "A: top-15 features by aggregated out-of-fold TreeSHAP (red = EDC exposures, grey = covariates). "
+  "B: calibration curves on out-of-fold predictions for the full model versus covariates only. "
+  "C: decision curve analysis (net benefit across threshold probabilities). "
+  "File: `figures/FigS2_ML_early_IR.png`.")
+A("")
+A("## Supplementary Figure S3")
+A("")
+A("MEHHP SHAP dependence in the machine-learning layer. "
+  "A: per-sample TreeSHAP attribution of MEHHP versus log urinary MEHHP, coloured by obesity status "
+  "(blue: BMI < 30; red: BMI \u2265 30). "
+  "B: mean absolute MEHHP attribution by obesity stratum \u2014 32% larger in non-obese participants, "
+  "independently mirroring the survey-weighted obesity interaction (\u00a73.6). "
+  "File: `figures/FigS3_SHAP_MEHHP_obesity.png`.")
 A("")
 A("---")
 A("*All epidemiological estimates are survey-weighted final versions (R 4.5.2, survey package; qgcomp B=1000 bootstrap).*")

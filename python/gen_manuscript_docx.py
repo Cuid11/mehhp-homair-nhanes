@@ -173,8 +173,6 @@ para("* Corresponding authors: Hao Yu (yuhao198005@sina.com); Yuan Kong (1779099
 para("ORCID: Dong Cui 0009-0008-5224-0272; Xiangyu Ma 0000-0003-0140-0228; Jingbin Zhang 0009-0001-3794-7770; "
      "Yuan Kong 0009-0008-7397-4208; Hao Yu 0009-0003-2323-1901.",
      size=9, align=WD_ALIGN_PARAGRAPH.CENTER, space_after=18, color=GREY, double=False, raw=True)
-para("完整初稿 v3（2026-11-30，EI 冲刺版）", size=11, italic=True,
-     align=WD_ALIGN_PARAGRAPH.CENTER, space_after=18, color=GREY, double=False)
 
 # ---------- 解析 v3 md ----------
 skip_title = True
@@ -246,14 +244,13 @@ while i < len(lines):
     i += 1
 
 # ---------- 嵌入真实表格 ----------
-h1("Tables（survey 加权正式版，R 4.5.2 复核）")
+h1("Tables")
 
 para("Table 1. Baseline characteristics of 2,254 non-diabetic adults by HOMA-IR status (NHANES 2011–2018).",
      size=11, bold=True, space_before=8, space_after=4, keep_next=True, double=False)
 md_table(BASE + r"\Table1_baseline.md", font_size=9)
-para("Weighted means (SD) or unweighted n (weighted %). Weights: fasting subsample weights rescaled to 8-year. "
-     "p values are signal-level (WLS+HC1 for continuous; weighted Pearson chi-square for categorical); "
-     "final version pending R/survey (svyglm / svychisq).",
+para("Survey-weighted means (SD) or unweighted n (weighted %); eight-year fasting-subsample weights. "
+     "P values from survey-weighted models (svyglm for continuous; svychisq for categorical).",
      size=9, italic=True, color=GREY, space_before=4, space_after=14, double=False)
 
 para("Table 2. Detection rates and single-exposure associations of 27 EDCs with log-HOMA-IR.",
@@ -261,15 +258,23 @@ para("Table 2. Detection rates and single-exposure associations of 27 EDCs with 
 md_table(BASE + r"\Table2_detection_single_exposure.md", font_size=8)
 para("* DEHP metabolite. † Detection rate <70% (also modelled as detected/undetected in sensitivity analyses). "
      "MHNCH detection derived from the LOD/√2 imputation plateau (LLOD=0.4 ng/mL). "
-     "β per 1-unit increase in log-transformed exposure; WLS+HC1 signal-version estimates, adjusted for age, sex, "
-     "race/ethnicity, PIR, education, BMI, log urinary creatinine, survey cycle; final version pending R/survey. "
+     "β per 1-unit increase in log-transformed exposure; survey-weighted estimates adjusted for age, sex, "
+     "race/ethnicity, PIR, education, BMI, log urinary creatinine, survey cycle. "
      "FDR q within chemical class (BH).",
      size=9, italic=True, color=GREY, space_before=4, space_after=14, double=False)
 
-para("Table 3. Exposure prioritization summary.",
+para("Table 3. DEHP-family exposure prioritization summary.",
      size=11, bold=True, space_before=8, space_after=4, keep_next=True, double=False)
-para("见 Table3_优先级汇总.md / blockA_results\\Table3_priority_summary.csv（数据已就绪，排版时并入）。",
-     size=10, color=GREY, double=False, space_after=6)
+md_table(BASE + r"\Table3_priority_summary_EN.md", font_size=9)
+para("Single-exposure β per log-unit (survey-weighted); RCS dose–response P values from restricted cubic splines; "
+     "directional weights from unweighted quantile g-computation (B=1,000). † Detection <70%.",
+     size=9, italic=True, color=GREY, space_before=4, space_after=14, double=False)
+
+para("Table 4. Explicit grading of the evidence layers.",
+     size=11, bold=True, space_before=8, space_after=4, keep_next=True, double=False)
+md_table(BASE + r"\Table4_evidence_grading.md", font_size=9)
+para("Grades reflect the strength of inference each layer supports, as discussed in the Discussion.",
+     size=9, italic=True, color=GREY, space_before=4, space_after=14, double=False)
 
 doc.save(OUT)
 print("saved", OUT)

@@ -13,13 +13,18 @@ Four-tier framework:
 1. **Survey-weighted single-exposure analysis** of 25 endocrine-disrupting chemicals (PFAS, phenols/parabens, phthalate metabolites) against log-HOMA-IR in 2,254 non-diabetic adults (NHANES 2011–2018), with Benjamini–Hochberg FDR control within chemical class.
 2. **Restricted cubic spline** dose–response characterization for DEHP metabolites.
 3. **Quantile g-computation** mixture analysis with directional weights (DEHP subset, all-phthalate, PFAS, phenols/parabens), plus survey-weighted qgcomp and WQS regression as sensitivity analyses.
-4. **Computational toxicology**: experimental BioAssay target spectrum (Tox21/ToxCast via PubChem), background-corrected pathway enrichment, and external transcriptomic validation in MEHP-treated human liver organoids (GSE293605).
+4. **Computational toxicology**: experimental BioAssay target spectrum (Tox21/ToxCast via PubChem), background-corrected pathway enrichment, and external transcriptomic validation in MEHP-treated human liver organoids (GSE293605). Three bounding layers added 2026-12-01: (i) ChEMBL/Tox21 in-vitro potency vs human urinary exposure (margin-of-exposure, Table S16); (ii) liver cell-type localization in the Human Protein Atlas single-cell consensus (Table S18); (iii) target-level cis-Mendelian randomization, GTEx v10 lead cis-eQTLs (eQTL Catalogue) against FinnGen R12 type 2 diabetes (Table S17). Qualitative replication in a second transcriptome (GSE160826, MEHP-treated HepG2).
 
 ## Data sources (all public)
 
 - NHANES 2011–2018 laboratory, examination, and questionnaire files — https://www.cdc.gov/nchs/nhanes/
 - PubChem BioAssay records for DEHP (CID 8343), MEHP (20393), MEHHP (170295), MECPP (148386)
 - GSE293605 (MEHP- vs vehicle-treated human liver organoids) — https://www.ncbi.nlm.nih.gov/geo/
+- GSE160826 (MEHP-treated HepG2 ± macrophage co-culture) — qualitative replication
+- ChEMBL (EBI REST API) quantitative bioactivity for DEHP (CHEMBL402794) / MEHP (CHEMBL1867438)
+- Human Protein Atlas single-cell RNA consensus (`rna_single_cell_type_tissue.tsv.zip`, v23)
+- GTEx v10 cis-eQTL via eQTL Catalogue (liver QTD000266, n=261; whole blood QTD000356, n=800)
+- FinnGen R12 type 2 diabetes summary statistics (82,878 cases / 403,489 controls)
 
 ## Repository layout
 
@@ -42,6 +47,15 @@ python/
   run_subgroup_analysis.py     # subgroup / interaction analyses
   run_network_tox_ctd.py       # compound–target spectrum from PubChem BioAssay
   run_target_spectrum_pubchem.py
+  plot_fig6_concept.py          # Fig 6: directional-cancellation concept figure
+  analyze_chembl_moe2.py        # Table S16: ChEMBL potency vs urinary exposure (MoE)
+  fetch_chembl_pages.py         #   helper: paginated ChEMBL fetch
+  analyze_singlecell_liver.py   # Table S18: HPA liver cell-type enrichment of core targets
+  query_finngen_t2d.py          # tabix-over-HTTP client for FinnGen R12 T2D (no local sumstats)
+  finalize_mr_s17.py            # Table S17: cis-MR Wald-ratio estimates + FDR
+  analyze_gse160826.py          # second transcriptome sign-concordance (needs GEO FPKM matrix)
+  browser_slice_download.py     # helper: range-slice download through WebBridge browser
+  apply_p2346_backfill.py       # manuscript backfill script for the three new layers (auditable)
   run_enrichment.py            # background-corrected pathway enrichment
   run_geo_validation.py        # GSE293605 organoid validation + hypergeometric test
   run_mechanism_sensitivity.py # direct-evidence sensitivity spectrum

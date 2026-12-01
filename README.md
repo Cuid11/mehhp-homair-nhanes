@@ -12,7 +12,7 @@ Four-tier framework:
 
 1. **Survey-weighted single-exposure analysis** of 25 endocrine-disrupting chemicals (PFAS, phenols/parabens, phthalate metabolites) against log-HOMA-IR in 2,254 non-diabetic adults (NHANES 2011–2018), with Benjamini–Hochberg FDR control within chemical class.
 2. **Restricted cubic spline** dose–response characterization for DEHP metabolites.
-3. **Quantile g-computation** mixture analysis with directional weights (DEHP subset, all-phthalate, PFAS, phenols/parabens), plus survey-weighted qgcomp and WQS regression as sensitivity analyses. **Independent-cycle replication** (added 2026-12-01): the primary single-exposure models were re-estimated in NHANES 2005–2010 (n=1,651, non-overlapping cycles); MEHHP replicated at β=0.064 (P=2.3×10⁻⁴), two-period pooled β=0.060 (P=2.6×10⁻⁷, I²=0%) (Table S19).
+3. **Quantile g-computation** mixture analysis with directional weights (DEHP subset, all-phthalate, PFAS, phenols/parabens), plus survey-weighted qgcomp and WQS regression as sensitivity analyses. **Independent-cycle replication** (added 2026-12-01): the primary single-exposure models were re-estimated in NHANES 2005–2010 (n=1,651, non-overlapping cycles); MEHHP replicated at β=0.064 (P=2.3×10⁻⁴), two-period pooled β=0.060 (P=2.6×10⁻⁷, I²=0%) (Table S19). **Machine-learning layer** (added 2026-12-01): LightGBM with nested CV predicting early insulin resistance (HOMA-IR >2.6); out-of-fold TreeSHAP ranks MEHHP first among DEHP metabolites (7th of 25 exposures overall), while the chemical panel adds no incremental AUC over clinical covariates (ΔAUC −0.004) (Table S20, Supplementary Fig. S2).
 4. **Computational toxicology**: experimental BioAssay target spectrum (Tox21/ToxCast via PubChem), background-corrected pathway enrichment, and external transcriptomic validation in MEHP-treated human liver organoids (GSE293605). Three bounding layers added 2026-12-01: (i) ChEMBL/Tox21 in-vitro potency vs human urinary exposure (margin-of-exposure, Table S16); (ii) liver cell-type localization in the Human Protein Atlas single-cell consensus (Table S18); (iii) target-level cis-Mendelian randomization, GTEx v10 lead cis-eQTLs (eQTL Catalogue) against FinnGen R12 type 2 diabetes (Table S17). Qualitative replication in a second transcriptome (GSE160826, MEHP-treated HepG2).
 
 ## Data sources (all public)
@@ -59,6 +59,7 @@ python/
   apply_p2346_backfill.py       # manuscript backfill script for the three new layers (auditable)
   replication_build_2005_2010.py # build NHANES 2005-2010 replication dataset
   make_table_s19.py             # Table S19 markdown export
+  run_ml_early_ir.py            # Table S20 + Fig S2: nested-CV LightGBM, TreeSHAP, calibration, DCA
   run_enrichment.py            # background-corrected pathway enrichment
   run_geo_validation.py        # GSE293605 organoid validation + hypergeometric test
   run_mechanism_sensitivity.py # direct-evidence sensitivity spectrum

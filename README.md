@@ -1,0 +1,67 @@
+# MEHHP and insulin resistance in non-diabetic adults (NHANES 2011–2018)
+
+Analysis code for the manuscript:
+
+> **Oxidative DEHP metabolites, particularly MEHHP, are associated with insulin resistance in non-diabetic US adults: a four-tier population–mixture–toxicology analysis of NHANES 2011–2018**
+
+Dong Cui†, Xiangyu Ma†, Jingbin Zhang, Yuan Kong*, Hao Yu* — Department of Endocrinology, General Hospital of Northern Theater Command
+
+## Study design
+
+Four-tier framework:
+
+1. **Survey-weighted single-exposure analysis** of 25 endocrine-disrupting chemicals (PFAS, phenols/parabens, phthalate metabolites) against log-HOMA-IR in 2,254 non-diabetic adults (NHANES 2011–2018), with Benjamini–Hochberg FDR control within chemical class.
+2. **Restricted cubic spline** dose–response characterization for DEHP metabolites.
+3. **Quantile g-computation** mixture analysis with directional weights (DEHP subset, all-phthalate, PFAS, phenols/parabens), plus survey-weighted qgcomp and WQS regression as sensitivity analyses.
+4. **Computational toxicology**: experimental BioAssay target spectrum (Tox21/ToxCast via PubChem), background-corrected pathway enrichment, and external transcriptomic validation in MEHP-treated human liver organoids (GSE293605).
+
+## Data sources (all public)
+
+- NHANES 2011–2018 laboratory, examination, and questionnaire files — https://www.cdc.gov/nchs/nhanes/
+- PubChem BioAssay records for DEHP (CID 8343), MEHP (20393), MEHHP (170295), MECPP (148386)
+- GSE293605 (MEHP- vs vehicle-treated human liver organoids) — https://www.ncbi.nlm.nih.gov/geo/
+
+## Repository layout
+
+```
+R/
+  install_packages.R           # R package dependencies
+  analysis_BlockA_final.R      # main survey-weighted single-exposure / RCS / qgcomp analyses
+  analysis_sensitivity_pack.R  # S5–S10: weighted qgcomp, weighted WQS, LOCO,
+                               #        obesity interaction, ROS multiple imputation, RCS SE
+  table1_full.R                # Table 1 (weighted baseline characteristics)
+python/
+  build_nhanes_matrix.py       # download/merge NHANES cycles into analysis matrix
+  prepare_blockA_dataset.py    # analytic dataset construction (inclusion/exclusion)
+  add_detection_flags.py       # detection-rate flags for low-detection analytes
+  make_table1.py               # Table 1 export
+  make_tables_final.py         # main tables
+  make_supplementary.py        # Supplementary tables S1–S13
+  run_blockA_signal_check.py   # single-exposure signal check
+  run_dehp_priority.py         # DEHP-family prioritization
+  run_subgroup_analysis.py     # subgroup / interaction analyses
+  run_network_tox_ctd.py       # compound–target spectrum from PubChem BioAssay
+  run_target_spectrum_pubchem.py
+  run_enrichment.py            # background-corrected pathway enrichment
+  run_geo_validation.py        # GSE293605 organoid validation + hypergeometric test
+  run_mechanism_sensitivity.py # direct-evidence sensitivity spectrum
+  plot_from_R.py               # Figures 2–4 from R outputs
+  plot_fig1.py                 # Figure 1 (flowchart)
+  plot_fig5.py                 # Figures 5A–C (network, enrichment, seed recovery)
+  plot_fig5d.py                # Figure 5D (GEO validation)
+  plot_graphical_abstract.py
+```
+
+## Requirements
+
+- R ≥ 4.4 (`survey`, `qgcomp`, `gWQS`, `NADA`, `rms`, `tidyverse`; see `R/install_packages.R`)
+- Python ≥ 3.10 (`pandas`, `numpy`, `matplotlib`, `requests`, `openpyxl`)
+
+## Notes
+
+- Bayesian kernel machine regression (BKMR) was evaluated during review but is not part of the final analysis (mixture inference relies on qgcomp + WQS).
+- Quantile g-computation was fitted on unweighted complete cases; survey-weighted qgcomp/WQS are provided as sensitivity analyses (Tables S9–S10).
+
+## Contact
+
+Hao Yu (yuhao198005@sina.com), Yuan Kong (17790992168@163.com), Department of Endocrinology, General Hospital of Northern Theater Command, Shenyang, China.

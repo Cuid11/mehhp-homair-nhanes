@@ -177,6 +177,8 @@ lab = {"psi_DEHP_subset": "ψ, DEHP subset", "psi_all13_phthalate": "ψ, all-13 
 for _, r in dp.iterrows():
     A(f"| {lab.get(r['item'], r['item'])} | {r.point:+.4f} | {r.ci_low:+.4f} to {r.ci_high:+.4f} | {r['note'] if pd.notna(r['note']) else ''} |")
 A("")
+A("B=500 paired bootstrap resamples; one-sided test of Δψ>0; CI from the percentile bootstrap. Point estimates differ slightly from the main-text values (B=1000) owing to bootstrap resampling variability.")
+A("")
 
 A("## Table S15. S15 — creatinine-corrected concentrations (μg/g creatinine, log) as exposures, survey-weighted")
 A("")

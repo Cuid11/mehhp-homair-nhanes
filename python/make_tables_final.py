@@ -91,9 +91,9 @@ def bq(v):
     r = b.loc[v]
     return f"{r.estimate:+.3f} ({r.estimate-1.96*r.se:+.3f}, {r.estimate+1.96*r.se:+.3f})", fp(r.q_value)
 rows = []
-spec = [("URXMHH", "MEHHP（DEHP 氧化代谢物）", "99.0%", "171 靶点；顶层 ESR1/AR/PPARG", "1（主驱动）"),
-        ("URXECP", "MECPP（DEHP 氧化代谢物）", "99.7%", "207 靶点", "2（支持性）"),
-        ("URXMOH", "MEOHP（DEHP 氧化代谢物）", "99.2%", "经 DEHP/相似化合物覆盖", "3（仅敏感性）"),
+spec = [("URXMHH", "MEHHP（DEHP 氧化代谢物）", "99.4%", "171 靶点；顶层 ESR1/AR/PPARG", "1（主驱动）"),
+        ("URXECP", "MECPP（DEHP 氧化代谢物）", "99.8%", "207 靶点", "2（支持性）"),
+        ("URXMOH", "MEOHP（DEHP 氧化代谢物）", "99.4%", "经 DEHP/相似化合物覆盖", "3（仅敏感性）"),
         ("URXMHP", "MEHP（DEHP 母酯）", "59.0% ⚠️", "210 靶点", "4（仅敏感性）")]
 for v, nm, det, tox, pri in spec:
     bt, qt = bq(v)

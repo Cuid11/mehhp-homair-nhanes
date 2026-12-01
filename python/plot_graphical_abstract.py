@@ -25,7 +25,7 @@ def arrow(x1, x2, y):
                                  mutation_scale=16, lw=1.6, color=C["edge"]))
 
 # 顶部标题
-ax.text(6.7, 4.95, "MEHHP, an oxidative DEHP metabolite, is the dominant phthalate signal for early insulin resistance",
+ax.text(6.7, 4.95, "MEHHP, an oxidative DEHP metabolite, is the leading phthalate candidate for early insulin resistance",
         ha="center", fontsize=11.5, fontweight="bold", color=C["txt"])
 
 yb, hb = 0.75, 3.55
@@ -33,7 +33,7 @@ box(0.25, yb, 2.6, hb, C["pop"], "POPULATION",
     ["NHANES 2011–2018", "2,254 non-diabetic adults", "fasting glucose & insulin",
      "log-HOMA-IR outcome", "survey-weighted"])
 box(3.35, yb, 2.6, hb, C["exp"], "EXPOSURES",
-    ["25 EDCs, 3 classes:", "5 PFAS · 7 phenols/", "parabens · 13 phthalate",
+    ["27 EDCs, 3 classes:", "7 PFAS · 7 phenols/", "parabens · 13 phthalate",
      "metabolites", "", "FDR-controlled", "single-exposure screen"])
 box(6.45, yb, 3.0, hb, C["mix"], "MIXTURE ANALYSIS",
     ["Quantile g-computation:", "all-phthalate ψ≈0", "(directional cancellation)",

@@ -109,7 +109,7 @@ v = pd.read_csv(NT / "GSE293605_MEHP_core_target_validation.csv").sort_values("p
 A("| Gene | Set | log2FC | p | padj |")
 A("|---|---|---|---|---|")
 for _, r in v.iterrows():
-    A(f"| {r.gene_upper} | {r['set']} | {r.log2FoldChange:+.3f} | {r.pvalue:.2e} | {r.padj:.2e} |")
+    A(f"| {r.gene_upper} | {str(r['set']).replace('core75', 'core')} | {r.log2FoldChange:+.3f} | {r.pvalue:.2e} | {r.padj:.2e} |")
 A("")
 SENS = ROOT2 / "nhanes_matrix_out" / "blockA_sensitivity"
 
@@ -130,7 +130,10 @@ wqs = pd.read_csv(SENS / "S6_WQS_DEHP.csv")
 A("| Direction | WQS β | p |")
 A("|---|---|---|")
 for _, r in wqs.iterrows():
-    A(f"| {r.direction} | {r.estimate:+.3f} | {r.p_value:.3f} |")
+    if pd.notna(r.estimate):
+        A(f"| {r.direction} | {r.estimate:+.3f} | {r.p_value:.3f} |")
+    else:
+        A(f"| {r.direction} | not estimable | — |")
 A("")
 
 A("## Table S11. S7 — leave-one-cycle-out sensitivity (MEHHP, survey-weighted)")
@@ -149,8 +152,8 @@ A("| Term | β | 95% CI | p |")
 A("|---|---|---|---|")
 for _, r in it.iterrows():
     A(f"| MEHHP × obesity interaction | {r.beta:+.3f} | {r.lo:+.3f} to {r.hi:+.3f} | {r.p_interaction:.3f} |")
-    A(f"| MEHHP, non-obese stratum | {r.beta_nonobese:+.3f} | ±1.96×{r.se_nonobese:.3f} | — |")
-    A(f"| MEHHP, obese stratum | {r.beta_obese:+.3f} | ±1.96×{r.se_obese:.3f} | — |")
+    A(f"| MEHHP, non-obese stratum | {r.beta_nonobese:+.3f} | {r.beta_nonobese - 1.96 * r.se_nonobese:+.3f} to {r.beta_nonobese + 1.96 * r.se_nonobese:+.3f} | — |")
+    A(f"| MEHHP, obese stratum | {r.beta_obese:+.3f} | {r.beta_obese - 1.96 * r.se_obese:+.3f} to {r.beta_obese + 1.96 * r.se_obese:+.3f} | — |")
 A("")
 
 A("## Table S13. S9 — ROS multiple-imputation sensitivity for low-detection analytes (m=20, Rubin pooling)")
@@ -160,14 +163,35 @@ A("| Analyte | β (95% CI) | p |")
 A("|---|---|---|")
 for _, r in ros.iterrows():
     if pd.notna(r.beta):
-        A(f"| {r.exposure} | {r.beta:+.3f} ({r.lo:+.3f} to {r.hi:+.3f}) | {r.p:.3f} |")
+        A(f"| {r.exposure} | {r.beta:+.4f} ({r.lo:+.4f} to {r.hi:+.4f}) | {r.p:.3f} |")
 A("")
 A("MEHHP (URXMHH, 99.4% detection) is included as a positive control; ROS imputation should leave its estimate essentially unchanged.")
 A("")
 
+A("## Table S14. S14 — paired bootstrap test of the mixture-effect difference (Δψ = ψ_DEHP subset − ψ_all-13 phthalates, B=500, unweighted)")
+A("")
+dp = pd.read_csv(SENS / "S14_delta_psi_bootstrap.csv")
+A("| Item | Point | 95% bootstrap CI | Note |")
+A("|---|---|---|---|")
+lab = {"psi_DEHP_subset": "ψ, DEHP subset", "psi_all13_phthalate": "ψ, all-13 phthalates", "delta_psi": "Δψ (difference)"}
+for _, r in dp.iterrows():
+    A(f"| {lab.get(r['item'], r['item'])} | {r.point:+.4f} | {r.ci_low:+.4f} to {r.ci_high:+.4f} | {r['note'] if pd.notna(r['note']) else ''} |")
+A("")
+
+A("## Table S15. S15 — creatinine-corrected concentrations (μg/g creatinine, log) as exposures, survey-weighted")
+A("")
+ccr = pd.read_csv(SENS / "S15_creatinine_corrected.csv")
+A("| Analyte | β | 95% CI | p |")
+A("|---|---|---|---|")
+for _, r in ccr.iterrows():
+    A(f"| {r.exposure} | {r.beta:+.4f} | {r.ci_low:+.4f} to {r.ci_high:+.4f} | {r.p:.4f} |")
+A("")
+A("Creatinine-corrected concentrations replace the log-creatinine covariate; estimates are per log-unit of the creatinine ratio.")
+A("")
+
 import os as _os
 if _os.path.exists(SENS / "S11_BKMR_PIP.csv"):
-    A("## Table S14. S11 — BKMR posterior inclusion probabilities (DEHP subset)")
+    A("## Table S16. S11 — BKMR posterior inclusion probabilities (DEHP subset)")
     A("")
     pip = pd.read_csv(SENS / "S11_BKMR_PIP.csv")
     A("| Exposure | PIP |")

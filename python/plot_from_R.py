@@ -59,7 +59,7 @@ print("wrote Fig2_forest.png")
 rcs = pd.read_csv(ROOT / "nhanes_matrix_out" / "blockA_sensitivity" / "S10_Fig3_RCS_SEfixed.csv")
 rcs["se"] = rcs["se_fixed"]  # 修正版 SE：含参考点方差
 pv = pd.read_csv(RES / "Fig3_RCS_pvalues_final.csv").set_index("exposure")
-df = pd.read_csv(ROOT / "nhanes_matrix_out" / "BlockA_analytic_dataset_v2.csv")
+df = pd.read_csv(ROOT / "nhanes_matrix_out" / "BlockA_analytic_dataset_v3.csv")
 df = df[df["analysis_core_blockA"] == True]
 meta = {"URXMHH": "MEHHP", "URXECP": "MECPP", "URXMOH": "MEOHP", "URXMHP": "MEHP"}
 fig, axes = plt.subplots(2, 2, figsize=(10.5, 8))
@@ -128,7 +128,7 @@ a2.invert_yaxis()
 a2.set_xlabel("Directional weight (red = positive, blue = negative)", fontsize=9)
 a2.set_title("B  DEHP-subset directional weights", fontsize=10, fontweight="bold", loc="left")
 a2.spines[["top", "right"]].set_visible(False)
-fig.suptitle("Fig 4. Mixture analysis: directional cancellation and MEHHP dominance", fontsize=11, fontweight="bold")
+fig.suptitle("Fig 4. Mixture analysis: directional cancellation and MEHHP prioritization", fontsize=11, fontweight="bold")
 fig.tight_layout(rect=[0, 0, 1, 0.94])
 fig.savefig(FIGS / "Fig4_qgcomp.png", dpi=300, bbox_inches="tight")
 print("wrote Fig4_qgcomp.png")

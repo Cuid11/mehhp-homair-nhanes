@@ -26,7 +26,7 @@ set.seed(20261129)
 outdir <- "nhanes_matrix_out/blockA_results_final"
 dir.create(outdir, showWarnings = FALSE, recursive = TRUE)
 
-df <- readr::read_csv("nhanes_matrix_out/BlockA_analytic_dataset_v2.csv",
+df <- readr::read_csv("nhanes_matrix_out/BlockA_analytic_dataset_v3.csv",
                       show_col_types = FALSE) %>%
   filter(analysis_core_blockA == TRUE) %>%
   mutate(
@@ -41,7 +41,7 @@ df <- readr::read_csv("nhanes_matrix_out/BlockA_analytic_dataset_v2.csv",
     borderline_diq = DIQ010 == 3
   )
 
-pfas_vars   <- c("LBXPFHS", "LBXMPAH", "LBXPFDE", "LBXPFNA", "LBXPFUA")
+pfas_vars   <- c("LBXPFHS", "LBXMPAH", "LBXPFDE", "LBXPFNA", "LBXPFUA", "LBXPFOA", "LBXPFOS")
 phenol_vars <- c("URXBP3", "URXBPH", "URXBUP", "URXEPB", "URXMPB", "URXPPB", "URXTRS")
 phth_vars   <- c("URXCNP", "URXCOP", "URXECP", "URXMBP", "URXMC1", "URXMEP",
                  "URXMHH", "URXMHNC", "URXMHP", "URXMIB", "URXMNP", "URXMOH", "URXMZP")

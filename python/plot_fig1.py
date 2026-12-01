@@ -37,7 +37,7 @@ steps = [
     ("NHANES 2011–2018 participants\n(four 2-year cycles)\nn = 39,156", 0.885),
     ("Adults aged ≥20 years\nn = 22,617", 0.745),
     ("Fasting subsample with glucose & insulin\n(HOMA-IR computable)\nn = 11,709", 0.585),
-    ("25-analyte exposure panel available\n(PFAS, phenols/parabens, phthalates)\nn = 8,819", 0.425),
+    ("27-analyte exposure panel available\n(PFAS, phenols/parabens, phthalates)\nn = 8,819", 0.425),
     ("Complete covariates & survey weights\nnon-pregnant\nn = 2,844", 0.265),
     ("Analytic sample: non-diabetic adults\nn = 2,254", 0.095),
 ]
@@ -53,10 +53,10 @@ side_note(axL, (0.095 + 0.265)/2 + 0.05, "Diabetes excluded (n = 590):\nself-rep
 # ---------- Right: four-tier framework ----------
 axR.text(0.02, 0.995, "B", fontsize=13, fontweight="bold", va="top")
 tiers = [
-    ("Tier 1  Single-exposure screening", "25 EDCs → survey-weighted linear models\nBH-FDR within chemical class\n→ MEHHP positive (q=0.012); MECPP/MEOHP q=0.064", "#dce9f5"),
+    ("Tier 1  Single-exposure screening", "27 EDCs → survey-weighted linear models\nBH-FDR within chemical class\n→ MEHHP positive (q=0.012); MECPP/MEOHP q=0.064", "#dce9f5"),
     ("Tier 2  Dose–response", "Restricted cubic splines (3 knots)\n→ MEHHP near-monotonic positive", "#dce9f5"),
     ("Tier 3  Mixture analysis", "Quantile g-computation (4 classes)\n→ all-phthalate ψ≈0 (directional cancellation)\n→ MEHHP carries 90% positive weight", "#dce9f5"),
-    ("Tier 4  Mechanistic prioritization", "PubChem BioAssays (929 assays, 830 pairs)\n→ 75 core targets; NR / AGE-RAGE / lipid pathways\n→ GSE293605 liver-organoid validation", "#f0e8f5"),
+    ("Tier 4  Mechanistic prioritization", "PubChem BioAssays (929 assays, 830 pairs)\n→ 70 core targets; NR / lipid / inflammatory pathways\n→ GSE293605 liver-organoid validation", "#f0e8f5"),
 ]
 y = 0.845
 for i, (t1, t2, fc) in enumerate(tiers):

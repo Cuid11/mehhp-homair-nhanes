@@ -39,6 +39,8 @@ A("Interpretation: for the primary continuous association, an unmeasured confoun
 
 # ---------- S22 + S23: ML extensions ----------
 ext = json.load(open(SENS / "ml_extensions_summary.json"))
+summ20 = json.load(open(SENS / "ml_early_ir_summary.json"))
+auc_full27 = summ20["auc_full"]
 s22 = ext["S22"]; s23 = ext["S23"]; fs3 = ext["FigS3"]
 
 L = []
@@ -48,18 +50,18 @@ A("")
 A("If the null all-phthalate mixture estimate reflects cancellation between oppositely directed "
   "metabolites, removing the counter-directed analytes should improve the incremental discrimination "
   "of the remaining DEHP-only panel. Same nested-CV LightGBM protocol as Table S20 "
-  "(HOMA-IR > 2.6; n = 2,186; covariates identical).")
+  "(HOMA-IR > 2.6; n = 2,134; covariates identical).")
 A("")
 A("| Feature panel | Out-of-fold AUC | \u0394AUC vs covariates only (95% bootstrap CI) |")
 A("|---|---|---|")
 A(f"| Covariates only | {s22['auc_base']:.3f} | \u2014 |")
-A(f"| Covariates + full 25-analyte panel | 0.773 | {s22['full_panel_delta']:+.4f} "
+A(f"| Covariates + full 27-analyte panel | {auc_full27:.3f} | {s22['full_panel_delta']:+.4f} "
   f"({s22['full_panel_delta_ci'][0]:+.4f} to {s22['full_panel_delta_ci'][1]:+.4f}) |")
 A(f"| Covariates + DEHP metabolites only (MEHP, MEHHP, MEOHP, MECPP) | {s22['auc_dehp']:.3f} | "
   f"{s22['delta']:+.4f} ({s22['delta_ci'][0]:+.4f} to {s22['delta_ci'][1]:+.4f}) |")
 A("")
-A("The DEHP-only panel likewise yielded no incremental discrimination: the upper bound of its "
-  "\u0394AUC confidence interval (+0.001) excludes even a 0.01 gain. The directional-cancellation "
+A(f"The DEHP-only panel likewise yielded no incremental discrimination: the upper bound of its "
+  f"\u0394AUC confidence interval ({s22['delta_ci'][1]:+.3f}) excludes even a 0.01 gain. The directional-cancellation "
   "hypothesis therefore does not translate into predictive signal at the individual level \u2014 "
   "consistent with a small population-level effect shared among highly correlated metabolites, "
   "and with the mixture-level evidence remaining the appropriate level of inference.")
@@ -75,13 +77,13 @@ A("")
 A("| Feature panel | Out-of-fold R\u00b2 | \u0394R\u00b2 vs covariates only (95% bootstrap CI) |")
 A("|---|---|---|")
 A(f"| Covariates only | {s23['r2_base']:.4f} | \u2014 |")
-A(f"| Covariates + full 25-analyte panel | {s23['r2_full']:.4f} | {s23['delta_r2']:+.4f} "
+A(f"| Covariates + full 27-analyte panel | {s23['r2_full']:.4f} | {s23['delta_r2']:+.4f} "
   f"({s23['delta_r2_ci'][0]:+.4f} to {s23['delta_r2_ci'][1]:+.4f}) |")
 A(f"| Covariates + DEHP metabolites only | {s23['r2_dehp']:.4f} | {s23['delta_r2_dehp']:+.4f} "
   f"({s23['delta_r2_dehp_ci'][0]:+.4f} to {s23['delta_r2_dehp_ci'][1]:+.4f}) |")
 A("")
-A("The point estimate for the full panel is positive but small (+0.008 of variance explained), and "
-  "its confidence interval excludes a large predictive contribution (upper bound +0.026). The "
+A(f"The point estimate for the full panel is near zero ({s23['delta_r2']:+.4f} of variance explained), and "
+  f"its confidence interval excludes a large predictive contribution (upper bound {s23['delta_r2_ci'][1]:+.4f}). The "
   "conclusion of \u00a73.8 therefore does not depend on the HOMA-IR > 2.6 cut-point: the exposure "
   "panel carries at most a small, population-level signal.")
 A("")

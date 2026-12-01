@@ -39,8 +39,9 @@ RNG = 20261201
 df = pd.read_csv(ROOT / "BlockA_analytic_dataset_v3.csv")
 t2 = pd.read_csv(ROOT / "Table2_detection_single_exposure.csv")
 t2.columns = [c.lstrip("\ufeff") for c in t2.columns]
-codes = t2["code"].tolist()                       # 27 analytes incl. PFOA/PFOS
+codes = t2["code"].tolist() + ["LBXPFOA", "LBXPFOS"]  # 25 + 2 harmonized legacy PFAS = 27
 abbr = dict(zip(t2["code"], t2["abbr"]))
+abbr.update({"LBXPFOA": "PFOA", "LBXPFOS": "PFOS"})
 
 d = df[df.analysis_core_blockA == 1].copy()
 d["y"] = d["high_HOMA_IR_2_6"].astype(int)
@@ -177,6 +178,7 @@ print(f"\nMEHHP rank overall = {mehhp_rank_all}, among exposures = {mehhp_rank_e
 
 # family-level SHAP aggregation
 fam_map = dict(zip(t2["code"], zip(t2["group"], t2["parent"])))
+fam_map.update({"LBXPFOA": ("PFAS", "PFOA"), "LBXPFOS": ("PFAS", "PFOS")})
 def grp(f):
     key = f.replace("log_", "")
     if key in fam_map:
@@ -261,7 +263,7 @@ A("**Table S20. Machine-learning prediction of early insulin resistance (HOMA-IR
 A("")
 A("LightGBM classifier with nested cross-validation (outer 5-fold stratified for unbiased "
   "performance estimation; inner 3-fold randomized search over 20 hyperparameter draws). "
-  "Features: log-concentrations of the 25-analyte EDC panel plus age, sex, race/ethnicity, "
+  "Features: log-concentrations of the 27-analyte EDC panel plus age, sex, race/ethnicity, "
   "poverty-income ratio, education, BMI, log-urinary creatinine and survey cycle. "
   "Models were fitted without sampling weights, consistent with the quantile g-computation "
   "analysis; estimates are therefore within-sample predictive, not population-calibrated.")
@@ -306,7 +308,7 @@ A("|---|---|---|")
 A("\n".join(dehp_lines))
 A("")
 A(f"Overall, MEHHP ranked {mehhp_rank_all} of {len(feats_full)} features and "
-  f"{mehhp_rank_expo} among the 25 exposure features. Interpretation: the two methods "
+  f"{mehhp_rank_expo} among the 27 exposure features. Interpretation: the two methods "
   "agree on the *within-family* prioritization of MEHHP, but the chemical panel carries "
   "no incremental discriminative value over clinical covariates "
   f"(\u0394AUC {d_auc:+.3f}) \u2014 a robust population-level association need not "

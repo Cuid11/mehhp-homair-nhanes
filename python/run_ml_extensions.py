@@ -25,8 +25,9 @@ RNG = 20261201
 df = pd.read_csv(ROOT / "BlockA_analytic_dataset_v3.csv")
 t2 = pd.read_csv(ROOT / "Table2_detection_single_exposure.csv")
 t2.columns = [c.lstrip("\ufeff") for c in t2.columns]
-codes = t2["code"].tolist()
+codes = t2["code"].tolist() + ["LBXPFOA", "LBXPFOS"]  # 25 + 2 harmonized legacy PFAS = 27
 abbr = dict(zip(t2["code"], t2["abbr"]))
+abbr.update({"LBXPFOA": "PFOA", "LBXPFOS": "PFOS"})
 
 d = df[df.analysis_core_blockA == 1].copy()
 d["y_bin"] = (d["high_HOMA_IR_2_6"] == True).astype(int)

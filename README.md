@@ -12,7 +12,7 @@ Four-tier framework:
 
 1. **Survey-weighted single-exposure analysis** of 25 endocrine-disrupting chemicals (PFAS, phenols/parabens, phthalate metabolites) against log-HOMA-IR in 2,254 non-diabetic adults (NHANES 2011–2018), with Benjamini–Hochberg FDR control within chemical class.
 2. **Restricted cubic spline** dose–response characterization for DEHP metabolites.
-3. **Quantile g-computation** mixture analysis with directional weights (DEHP subset, all-phthalate, PFAS, phenols/parabens), plus survey-weighted qgcomp and WQS regression as sensitivity analyses. **Independent-cycle replication** (added 2026-12-01): the primary single-exposure models were re-estimated in NHANES 2005–2010 (n=1,651, non-overlapping cycles); MEHHP replicated at β=0.064 (P=2.3×10⁻⁴), two-period pooled β=0.060 (P=2.6×10⁻⁷, I²=0%) (Table S19). **Machine-learning layer** (added 2026-12-01): LightGBM with nested CV predicting early insulin resistance (HOMA-IR >2.6); out-of-fold TreeSHAP ranks MEHHP first among DEHP metabolites (7th of 25 exposures overall), while the chemical panel adds no incremental AUC over clinical covariates (ΔAUC −0.004) (Table S20, Supplementary Fig. S2).
+3. **Quantile g-computation** mixture analysis with directional weights (DEHP subset, all-phthalate, PFAS, phenols/parabens), plus survey-weighted qgcomp and WQS regression as sensitivity analyses. **Independent-cycle replication** (added 2026-12-01): the primary single-exposure models were re-estimated in NHANES 2005–2010 (n=1,651, non-overlapping cycles); MEHHP replicated at β=0.064 (P=2.3×10⁻⁴), two-period pooled β=0.060 (P=2.6×10⁻⁷, I²=0%) (Table S19). **Machine-learning layer** (added 2026-12-01): LightGBM with nested CV predicting early insulin resistance (HOMA-IR >2.6); out-of-fold TreeSHAP ranks MEHHP first among DEHP metabolites (7th of 25 exposures overall), while the chemical panel adds no incremental AUC over clinical covariates (ΔAUC −0.004) (Table S20, Supplementary Fig. S2). **Robustness extensions** (added 2026-12-01): E-values for unmeasured confounding of the MEHHP association (point 1.36, CI limit 1.22; Table S21); DEHP-only panel ML rerun (Table S22); continuous-outcome ML (Table S23); obesity-stratified MEHHP SHAP attribution (Supplementary Fig. S3); second cis-MR outcome, MAGIC fasting insulin — liver NR3C2 FDR-significant (Table S24).
 4. **Computational toxicology**: experimental BioAssay target spectrum (Tox21/ToxCast via PubChem), background-corrected pathway enrichment, and external transcriptomic validation in MEHP-treated human liver organoids (GSE293605). Three bounding layers added 2026-12-01: (i) ChEMBL/Tox21 in-vitro potency vs human urinary exposure (margin-of-exposure, Table S16); (ii) liver cell-type localization in the Human Protein Atlas single-cell consensus (Table S18); (iii) target-level cis-Mendelian randomization, GTEx v10 lead cis-eQTLs (eQTL Catalogue) against FinnGen R12 type 2 diabetes (Table S17). Qualitative replication in a second transcriptome (GSE160826, MEHP-treated HepG2).
 
 ## Data sources (all public)
@@ -36,6 +36,7 @@ R/
                                #        obesity interaction, ROS multiple imputation, RCS SE
   table1_full.R                # Table 1 (weighted baseline characteristics)
   run_replication_2005_2010.R  # Table S19: independent-cycle replication (NHANES 2005-2010)
+  run_evalue_s21.R             # Table S21: E-values for unmeasured confounding
 python/
   build_nhanes_matrix.py       # download/merge NHANES cycles into analysis matrix
   prepare_blockA_dataset.py    # analytic dataset construction (inclusion/exclusion)
@@ -60,6 +61,10 @@ python/
   replication_build_2005_2010.py # build NHANES 2005-2010 replication dataset
   make_table_s19.py             # Table S19 markdown export
   run_ml_early_ir.py            # Table S20 + Fig S2: nested-CV LightGBM, TreeSHAP, calibration, DCA
+  run_ml_extensions.py          # Tables S22/S23 + Fig S3: DEHP-only, continuous outcome, SHAP x obesity
+  make_tables_s21_s23.py        # Tables S21-S23 markdown export
+  scan_magic_fi.py              # scan MAGIC fasting-insulin sumstats for the 17 lead cis-eQTLs
+  make_table_s24.py             # Table S24 markdown export
   run_enrichment.py            # background-corrected pathway enrichment
   run_geo_validation.py        # GSE293605 organoid validation + hypergeometric test
   run_mechanism_sensitivity.py # direct-evidence sensitivity spectrum

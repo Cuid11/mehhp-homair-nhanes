@@ -87,7 +87,6 @@ def emit_table(rows):
                 rr.font.name = "Times New Roman"
                 rr._element.rPr.rFonts.set(qn("w:eastAsia"), "SimSun")
             if i == 0:
-                shade(cell, "EEF3F6")
                 for rr in cp.runs: rr.bold = True
     repeat_header(tbl.rows[0])
     para("", size=6, space_after=2)

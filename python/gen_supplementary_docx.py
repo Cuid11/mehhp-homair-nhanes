@@ -41,11 +41,11 @@ def add_runs(p, text, base_bold=False, base_italic=False, size=None):
         if size: r.font.size = size
 
 def para(text, size=11, bold=False, italic=False, space_before=0, space_after=4, keep_next=False):
+    # keep_next 一律不启用：Word 中 keep-with-next 会在段前显示小方块标记
     p = doc.add_paragraph()
     f = p.paragraph_format
     f.space_before = Pt(space_before); f.space_after = Pt(space_after)
     f.line_spacing = 1.3
-    if keep_next: f.keep_with_next = True
     add_runs(p, text, base_bold=bold, base_italic=italic, size=Pt(size))
     return p
 

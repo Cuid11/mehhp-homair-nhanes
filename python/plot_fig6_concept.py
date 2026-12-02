@@ -23,15 +23,15 @@ def lane(y, h, title):
     ax.text(BOX_L + 0.3, y + h - 0.32, title, fontsize=10, fontweight="bold", va="center")
 
 def bar(x, y0, val, vmax, color, label):
-    h = 0.62 * abs(val) / vmax
+    h = 0.52 * abs(val) / vmax
     yb = y0 if val >= 0 else y0 - h
     ax.add_patch(plt.Rectangle((x, yb), 0.52, h, fc=color, ec="none", alpha=0.88))
-    ax.text(x + 0.26, y0 + (h + 0.10 if val >= 0 else -(h + 0.24)), label,
+    ax.text(x + 0.26, y0 + (h + 0.10 if val >= 0 else -(h + 0.16)), label,
             ha="center", fontsize=7.6, fontweight="bold", color=color)
 
 # ---------- Lane 1: single-exposure screen ----------
 lane(6.75, 1.75, "1  Single-exposure signals (survey-weighted β, real estimates)")
-y0 = 7.05
+y0 = 7.28
 ax.axhline(y0, xmin=0.045, xmax=0.60, color="#999999", lw=0.8)
 sigs = [("MEHHP", 0.055, C_POS, "q=0.012"), ("MEOHP", 0.041, C_POS, "q=0.064"),
         ("MECPP", 0.039, C_POS, "q=0.064"), ("MCNP", -0.042, C_NEG, ""),
@@ -41,7 +41,7 @@ for i, (lab, v, c, q) in enumerate(sigs):
     x = 1.0 + i * 1.15
     bar(x, y0, v, vmax, c, lab)
     if q:
-        ax.text(x + 0.26, y0 + 0.62 * abs(v) / vmax + 0.30, q,
+        ax.text(x + 0.26, y0 + 0.52 * abs(v) / vmax + 0.24, q,
                 ha="center", fontsize=6.8, color=c)
 ax.text(7.6, y0 + 0.32, "opposite directions\nwithin one chemical class",
         fontsize=8.5, style="italic", color="#333333", va="center", ha="left")

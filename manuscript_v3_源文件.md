@@ -166,75 +166,148 @@ All data used in this study are publicly available: NHANES 2005–2018 laborator
 
 ## References
 
-1. IDF Diabetes Atlas: Global, regional and country-level diabetes prevalence estimates for 2021 and projections for 2045. Diabetes Res Clin Pract. 2022. PMID: 34879977
-2. Interventions for Reversing Prediabetes: A Systematic Review and Meta-Analysis. Am J Prev Med. 2022. PMID: 35151523
-3. Calafat AM, et al. Polyfluoroalkyl chemicals in the U.S. population: data from NHANES 2003-2004. Environ Health Perspect. 2007;115(11):1596-1602. PMID: 18007991
-4. Silva MJ, et al. Urinary levels of seven phthalate metabolites in the U.S. population: NHANES 1999-2000. Environ Health Perspect. 2004;112(3):331-338. PMID: 14998749
-5. Calafat AM, et al. Exposure of the U.S. population to bisphenol A and 4-tertiary-octylphenol: 2003-2004. Environ Health Perspect. 2008;116(1):39-44. PMID: 18197297
-6. Chen Y, et al. Phthalate mixtures and insulin resistance: an item response theory approach to quantify exposure burden to phthalate mixtures. J Expo Sci Environ Epidemiol. 2024;34(4):581-590. PMID: 36966251
-7. Webb MD, et al. Phthalate and terephthalate mixtures, cardiometabolic risk factors, and the role of oxidative stress: evidence from NHANES 2015-2018. Cardiovasc Toxicol. 2026;26(10). PMID: 42726188
-8. Structural basis of the activation of PPARgamma by the plasticizer metabolites MEHP and MINCH. Environ Int. 2023. PMID: 36841188
-9. Role of estrogen receptor alpha in MEHP-induced proliferation and invasion of SH-SY5Y cells. Toxicology. 2021. PMID: 33631300
-10. Exposure to environmental doses of DEHP causes phenotypes of polycystic ovary syndrome. Toxicology. 2024. PMID: 39265699
-11. Liu H, et al. Phthalates exposure as a risk factor for gestational diabetes mellitus: integrated evidence from epidemiological and human liver organoids studies. Ecotoxicol Environ Saf. 2025. PMID: 41161237
-12. PPAR control of metabolism and cardiovascular functions. Nat Rev Cardiol. 2021. PMID: 34127848
-13. Forming functional fat: a growing understanding of adipocyte differentiation. Nat Rev Mol Cell Biol. 2011. PMID: 21952300
-14. Thiazolidinediones and the preservation of beta-cell function. Diabetes Obes Metab. 2008. PMID: 17645549
-15. Pregnane X receptor (PXR)--a contributor to the diabetes epidemic?. Drug Metab Drug Interact. 2014;29(1):3-15. PMID: 24166671
-16. Donath MY, Shoelson SE. Type 2 diabetes as an inflammatory disease. Nat Rev Immunol. 2011;11(2):98–107. PMID: 21233852
-17. Adibi JJ, Whyatt RM, Williams PL, Calafat AM, Camann D, Herrick R, Nelson H, Bhat HK, Perera FP, Silva MJ, Hauser R. Characterization of phthalate exposure among pregnant women assessed by repeat air and urine samples. Environ Health Perspect. 2008;116(4):467-473. PMID: 18414628
-18. Cantonwine DE, Cordero JF, Rivera-González LO, Anzalota Del Toro LV, Ferguson KK, Mukherjee B, Calafat AM, Crespo N, Jiménez-Vélez B, Padilla IY, Alshawabkeh AN, Meeker JD. Urinary phthalate metabolite concentrations among pregnant women in Northern Puerto Rico: distribution, temporal variability, and predictors. Environ Int. 2014;62:1-11. PMID: 24161445
-19. Keil AP, Buckley JP, O'Brien KM, et al. A quantile-based g-computation approach to addressing the effects of exposure mixtures. Environ Health Perspect. 2020;128(4):047004. PMID: 32255670
-20. Carrico C, Gennings C, Wheeler DC, et al. Characterization of weighted quantile sum regression for highly correlated data in a risk analysis setting. J Agric Biol Environ Stat. 2015;20(1):100-120. PMID: 30505142
-21. VanderWeele TJ, Ding P. Sensitivity analysis in observational research: introducing the E-value. Ann Intern Med. 2017;167(4):268-274. PMID: 28693043
+1. Sun H, Saeedi P, Karuranga S, Pinkepank M, Ogurtsova K, Duncan BB, et al. IDF Diabetes Atlas: Global, regional and country-level diabetes prevalence estimates for 2021 and projections for 2045. Diabetes Res Clin Pract. 2022;183:109119. PMID: 34879977
+
+2. Galaviz KI, Weber MB, Suvada K BS, Gujral UP, Wei J, Merchant R, et al. Interventions for Reversing Prediabetes: A Systematic Review and Meta-Analysis. Am J Prev Med. 2022;62(4):614-625. PMID: 35151523
+
+3. Calafat AM, Wong LY, Kuklenyik Z, Reidy JA, Needham LL. Polyfluoroalkyl chemicals in the U.S. population: data from the National Health and Nutrition Examination Survey (NHANES) 2003-2004 and comparisons with NHANES 1999-2000. Environ Health Perspect. 2007;115(11):1596-1602. PMID: 18007991
+
+4. Silva MJ, Barr DB, Reidy JA, Malek NA, Hodge CC, Caudill SP, et al. Urinary levels of seven phthalate metabolites in the U.S. population from the National Health and Nutrition Examination Survey (NHANES) 1999-2000. Environ Health Perspect. 2004;112(3):331-338. PMID: 14998749
+
+5. Calafat AM, Ye X, Wong LY, Reidy JA, Needham LL. Exposure of the U.S. population to bisphenol A and 4-tertiary-octylphenol: 2003-2004. Environ Health Perspect. 2008;116(1):39-44. PMID: 18197297
+
+6. Chen Y, Feuerstahler L, Martinez-Steele E, Buckley JP, Liu SH. Phthalate mixtures and insulin resistance: an item response theory approach to quantify exposure burden to phthalate mixtures. J Expo Sci Environ Epidemiol. 2024;34(4):581-590. PMID: 36966251
+
+7. Webb MD, Sathyanarayana S, Day DB, Trabulsi JC, Park JW, Melough MM. Phthalate and Terephthalate Mixtures, Cardiometabolic Risk Factors, and the Role of Oxidative Stress: Evidence from NHANES 2015-2018. Cardiovasc Toxicol. 2026;26(10). PMID: 42726188
+
+8. Useini A, Engelberger F, Künze G, Sträter N. Structural basis of the activation of PPARγ by the plasticizer metabolites MEHP and MINCH. Environ Int. 2023;173:107822. PMID: 36841188
+
+9. Guo S, Zhang B, Qi W, Cao X, Xu Y, Zhang X, et al. Role of estrogen receptor alpha in MEHP-induced proliferation and invasion of SH-SY5Y cells. Toxicology. 2021;453:152734. PMID: 33631300
+
+10. Wang S, Xu K, Du W, Gao X, Ma P, Yang X, et al. Exposure to environmental doses of DEHP causes phenotypes of polycystic ovary syndrome. Toxicology. 2024;509:153952. PMID: 39265699
+
+11. Liu H, Yang Z, Tian Y, Zhuang Z, Shi M, Cui H, et al. Phthalates exposure as a risk factor for gestational diabetes mellitus: Integrated evidence from epidemiological and human liver organoids studies. Ecotoxicol Environ Saf. 2025;306:119305. PMID: 41161237
+
+12. Montaigne D, Butruille L, Staels B. PPAR control of metabolism and cardiovascular functions. Nat Rev Cardiol. 2021;18(12):809-823. PMID: 34127848
+
+13. Cristancho AG, Lazar MA. Forming functional fat: a growing understanding of adipocyte differentiation. Nat Rev Mol Cell Biol. 2011;12(11):722-734. PMID: 21952300
+
+14. Decker M, Hofflich H, Elias AN. Thiazolidinediones and the preservation of beta-cell function, cellular proliferation and apoptosis. Diabetes Obes Metab. 2008;10(8):617-625. PMID: 17645549
+
+15. Hukkanen J, Hakkola J, Rysä J. Pregnane X receptor (PXR)--a contributor to the diabetes epidemic?. Drug Metabol Drug Interact. 2014;29(1):3-15. PMID: 24166671
+
+16. Donath MY, Shoelson SE. Type 2 diabetes as an inflammatory disease. Nat Rev Immunol. 2011;11(2):98-107. PMID: 21233852
+
+17. Adibi JJ, Whyatt RM, Williams PL, Calafat AM, Camann D, Herrick R, et al. Characterization of phthalate exposure among pregnant women assessed by repeat air and urine samples. Environ Health Perspect. 2008;116(4):467-473. PMID: 18414628
+
+18. Cantonwine DE, Cordero JF, Rivera-González LO, Anzalota Del Toro LV, Ferguson KK, Mukherjee B, et al. Urinary phthalate metabolite concentrations among pregnant women in Northern Puerto Rico: distribution, temporal variability, and predictors. Environ Int. 2014;62:1-11. PMID: 24161445
+
+19. Keil AP, Buckley JP, O'Brien KM, Ferguson KK, Zhao S, White AJ. A Quantile-Based g-Computation Approach to Addressing the Effects of Exposure Mixtures. Environ Health Perspect. 2020;128(4):47004. PMID: 32255670
+
+20. Carrico C, Gennings C, Wheeler DC, Factor-Litvak P. Characterization of Weighted Quantile Sum Regression for Highly Correlated Data in a Risk Analysis Setting. J Agric Biol Environ Stat. 2015;20(1):100-120. PMID: 30505142
+
+21. VanderWeele TJ, Ding P. Sensitivity Analysis in Observational Research: Introducing the E-Value. Ann Intern Med. 2017;167(4):268-274. PMID: 28693043
+
 22. Ke G, Meng Q, Finley T, et al. LightGBM: a highly efficient gradient boosting decision tree. Adv Neural Inf Process Syst. 2017;30:3146-3154.
+
 23. Lundberg SM, Lee SI. A unified approach to interpreting model predictions. Adv Neural Inf Process Syst. 2017;30:4765-4774.
+
 24. National Center for Health Statistics. National Health and Nutrition Examination Survey: analytic guidelines. Centers for Disease Control and Prevention. https://wwwn.cdc.gov/nchs/nhanes/analyticguidelines.aspx (accessed November 2026).
-25. American Diabetes Association Professional Practice Committee. 2. Diagnosis and classification of diabetes: Standards of Care in Diabetes-2024. Diabetes Care. 2024;47(Suppl 1):S20-S42. PMID: 38078589
-26. Matthews DR, Hosker JP, Rudenski AS, et al. Homeostasis model assessment: insulin resistance and beta-cell function from fasting plasma glucose and insulin concentrations in man. Diabetologia. 1985;28(7):412-419. PMID: 3899825
-27. Gayoso-Diz P, Otero-González A, Rodriguez-Alvarez MX, et al. Insulin resistance (HOMA-IR) cut-off values and the metabolic syndrome in a general adult population: effect of gender and age: EPIRCE cross-sectional study. BMC Endocr Disord. 2013;13:47. PMID: 24131857
-28. Stahlhut RW, van Wijngaarden E, Dye TD, et al. Concentrations of urinary phthalate metabolites are associated with increased waist circumference and insulin resistance in adult U.S. males. Environ Health Perspect. 2007;115(6):876-882. PMID: 17589594
-29. Trasande L, Spanier AJ, Sathyanarayana S, et al. Urinary phthalates and increased insulin resistance in adolescents. Pediatrics. 2013;132(3):e646-e655. PMID: 23958772
+
+25. American Diabetes Association Professional Practice Committee. 2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2024. Diabetes Care. 2024;47(Suppl 1):S20-S42. PMID: 38078589
+
+26. Matthews DR, Hosker JP, Rudenski AS, Naylor BA, Treacher DF, Turner RC. Homeostasis model assessment: insulin resistance and beta-cell function from fasting plasma glucose and insulin concentrations in man. Diabetologia. 1985;28(7):412-419. PMID: 3899825
+
+27. Gayoso-Diz P, Otero-González A, Rodriguez-Alvarez MX, Gude F, García F, De Francisco A, et al. Insulin resistance (HOMA-IR) cut-off values and the metabolic syndrome in a general adult population: effect of gender and age: EPIRCE cross-sectional study. BMC Endocr Disord. 2013;13:47. PMID: 24131857
+
+28. Stahlhut RW, van Wijngaarden E, Dye TD, Cook S, Swan SH. Concentrations of urinary phthalate metabolites are associated with increased waist circumference and insulin resistance in adult U.S. males. Environ Health Perspect. 2007;115(6):876-882. PMID: 17589594
+
+29. Trasande L, Spanier AJ, Sathyanarayana S, Attina TM, Blustein J. Urinary phthalates and increased insulin resistance in adolescents. Pediatrics. 2013;132(3):e646-e655. PMID: 23958772
+
 30. Lind PM, Zethelius B, Lind L. Circulating levels of phthalate metabolites are associated with prevalent diabetes in the elderly. Diabetes Care. 2012;35(7):1519-1524. PMID: 22498808
+
 31. Koch HM, Calafat AM. Human body burdens of chemicals used in plastic manufacture. Philos Trans R Soc Lond B Biol Sci. 2009;364(1526):2063-2078. PMID: 19528056
-32. Xu M, Li Y, Wang X, et al. Role of hepatocyte- and macrophage-specific PPARγ in hepatotoxicity induced by diethylhexyl phthalate in mice. Environ Health Perspect. 2022;130(1):017005. PMID: 35019730
+
+32. Xu M, Li Y, Wang X, Zhang Q, Wang L, Zhang X, et al. Role of Hepatocyte- and Macrophage-Specific PPARγ in Hepatotoxicity Induced by Diethylhexyl Phthalate in Mice. Environ Health Perspect. 2022;130(1):17005. PMID: 35019730
+
 33. GTEx Consortium. The GTEx Consortium atlas of genetic regulatory effects across human tissues. Science. 2020;369(6509):1318-1330. PMID: 32913098
-34. Kerimov N, Hayhurst JD, Peikova K, et al. A compendium of uniformly processed human gene expression and splicing quantitative trait loci. Nat Genet. 2021;53(9):1290-1299. PMID: 34493866
-35. Kurki MI, Karjalainen J, Palta P, et al. FinnGen provides genetic insights from a well-phenotyped isolated population. Nature. 2023;613(7944):508-518. PMID: 36653562
-36. Chen J, Spracklen CN, Marenne G, et al. The trans-ancestral genomic architecture of glycemic traits. Nat Genet. 2021;53(6):840-860. PMID: 34059833
-37. Kuleshov MV, Jones MR, Rouillard AD, et al. Enrichr: a comprehensive gene set enrichment analysis web server 2016 update. Nucleic Acids Res. 2016;44(W1):W90-W97. PMID: 27141961
-38. Liberzon A, Birger C, Thorvaldsdóttir H, et al. The Molecular Signatures Database (MSigDB) hallmark gene set collection. Cell Syst. 2015;1(6):417-425. PMID: 26771021
-39. Karlsson M, Zhang C, Méar L, et al. A single-cell type transcriptomics map of human tissues. Sci Adv. 2021;7(31):eabh2169. PMID: 34321199
-40. Zdrazil B, Felix E, Hunter F, et al. The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods. Nucleic Acids Res. 2024;52(D1):D1180-D1192. PMID: 37933841
-41. Kim S, Chen J, Cheng T, et al. PubChem 2023 update. Nucleic Acids Res. 2023;51(D1):D1373-D1380. PMID: 36305812
+
+34. Kerimov N, Hayhurst JD, Peikova K, Manning JR, Walter P, Kolberg L, et al. A compendium of uniformly processed human gene expression and splicing quantitative trait loci. Nat Genet. 2021;53(9):1290-1299. PMID: 34493866
+
+35. Kurki MI, Karjalainen J, Palta P, Sipilä TP, Kristiansson K, Donner KM, et al. FinnGen provides genetic insights from a well-phenotyped isolated population. Nature. 2023;613(7944):508-518. PMID: 36653562
+
+36. Chen J, Spracklen CN, Marenne G, Varshney A, Corbin LJ, Luan J, et al. The trans-ancestral genomic architecture of glycemic traits. Nat Genet. 2021;53(6):840-860. PMID: 34059833
+
+37. Kuleshov MV, Jones MR, Rouillard AD, Fernandez NF, Duan Q, Wang Z, et al. Enrichr: a comprehensive gene set enrichment analysis web server 2016 update. Nucleic Acids Res. 2016;44(W1):W90-W97. PMID: 27141961
+
+38. Liberzon A, Birger C, Thorvaldsdóttir H, Ghandi M, Mesirov JP, Tamayo P. The Molecular Signatures Database (MSigDB) hallmark gene set collection. Cell Syst. 2015;1(6):417-425. PMID: 26771021
+
+39. Karlsson M, Zhang C, Méar L, Zhong W, Digre A, Katona B, et al. A single-cell type transcriptomics map of human tissues. Sci Adv. 2021;7(31). PMID: 34321199
+
+40. Zdrazil B, Felix E, Hunter F, Manners EJ, Blackshaw J, Corbett S, et al. The ChEMBL Database in 2023: a drug discovery platform spanning multiple bioactivity data types and time periods. Nucleic Acids Res. 2024;52(D1):D1180-D1192. PMID: 37933841
+
+41. Kim S, Chen J, Cheng T, Gindulyte A, He J, He S, et al. PubChem 2023 update. Nucleic Acids Res. 2023;51(D1):D1373-D1380. PMID: 36305812
+
 42. Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol. 2014;15(12):550. PMID: 25516281
+
 43. Lumley T. Analysis of complex survey samples. J Stat Softw. 2004;9(8):1-19.
+
 44. R Core Team. R: a language and environment for statistical computing. R Foundation for Statistical Computing, Vienna, Austria; 2025.
-45. La Merrill MA, Smith MT, et al. Consensus on the key characteristics of metabolism disruptors. Nat Rev Endocrinol. 2025;21(4):245-261. PMID: 39613954
-46. Gore AC, Chappell VA, et al. Executive summary to EDC-2: The Endocrine Society's second scientific statement on endocrine-disrupting chemicals. Endocr Rev. 2015;36(6):593-602. PMID: 26414233
+
+45. La Merrill MA, Smith MT, McHale CM, Heindel JJ, Atlas E, Cave MC, et al. Consensus on the key characteristics of metabolism disruptors. Nat Rev Endocrinol. 2025;21(4):245-261. PMID: 39613954
+
+46. Gore AC, Chappell VA, Fenton SE, Flaws JA, Nadal A, Prins GS, et al. Executive Summary to EDC-2: The Endocrine Society's Second Scientific Statement on Endocrine-Disrupting Chemicals. Endocr Rev. 2015;36(6):593-602. PMID: 26414233
+
 47. Zota AR, Calafat AM, Woodruff TJ. Temporal trends in phthalate exposures: findings from the National Health and Nutrition Examination Survey, 2001-2010. Environ Health Perspect. 2014;122(3):235-241. PMID: 24425099
-48. Wittassek M, Wiesmüller GA, et al. Internal phthalate exposure over the last two decades--a retrospective human biomonitoring study. Int J Hyg Environ Health. 2007;210(3-4):319-333. PMID: 17400024
-49. Braun JM, Gennings C, et al. What can epidemiological studies tell us about the impact of chemical mixtures on human health? Environ Health Perspect. 2016;124(1):A6-A9. PMID: 26720830
-50. Taylor KW, Joubert BR, et al. Statistical approaches for assessing health effects of environmental chemical mixtures in epidemiology: lessons from an innovative workshop. Environ Health Perspect. 2016;124(12):A227-A229. PMID: 27905274
-51. Bobb JF, Valeri L, et al. Bayesian kernel machine regression for estimating the health effects of multi-pollutant mixtures. Biostatistics. 2015;16(3):493-508. PMID: 25532525
-52. O'Brien KM, Upson K, Buckley JP. Lipid and creatinine adjustment to evaluate health effects of environmental exposures. Curr Environ Health Rep. 2017;4(1):44-50. PMID: 28097619
-53. Barr DB, Wilder LC, et al. Urinary creatinine concentrations in the U.S. population: implications for urinary biologic monitoring measurements. Environ Health Perspect. 2005;113(2):192-200. PMID: 15687057
-54. James-Todd T, Stahlhut R, et al. Urinary phthalate metabolite concentrations and diabetes among women in the National Health and Nutrition Examination Survey (NHANES) 2001-2008. Environ Health Perspect. 2012;120(9):1307-1313. PMID: 22796563
-55. Song Y, Hauser R, et al. Urinary concentrations of bisphenol A and phthalate metabolites and weight change: a prospective investigation in US women. Int J Obes (Lond). 2014;38(12):1532-1537. PMID: 24722546
-56. Cardenas A, Gold DR, et al. Plasma concentrations of per- and polyfluoroalkyl substances at baseline and associations with glycemic indicators and diabetes incidence among high-risk adults in the Diabetes Prevention Program trial. Environ Health Perspect. 2017;125(10):107001. PMID: 28974480
+
+48. Wittassek M, Wiesmüller GA, Koch HM, Eckard R, Dobler L, Müller J, et al. Internal phthalate exposure over the last two decades--a retrospective human biomonitoring study. Int J Hyg Environ Health. 2007;210(3-4):319-333. PMID: 17400024
+
+49. Braun JM, Gennings C, Hauser R, Webster TF. What Can Epidemiological Studies Tell Us about the Impact of Chemical Mixtures on Human Health?. Environ Health Perspect. 2016;124(1):A6-A9. PMID: 26720830
+
+50. Taylor KW, Joubert BR, Braun JM, Dilworth C, Gennings C, Hauser R, et al. Statistical Approaches for Assessing Health Effects of Environmental Chemical Mixtures in Epidemiology: Lessons from an Innovative Workshop. Environ Health Perspect. 2016;124(12):A227-A229. PMID: 27905274
+
+51. Bobb JF, Valeri L, Claus Henn B, Christiani DC, Wright RO, Mazumdar M, et al. Bayesian kernel machine regression for estimating the health effects of multi-pollutant mixtures. Biostatistics. 2015;16(3):493-508. PMID: 25532525
+
+52. O'Brien KM, Upson K, Buckley JP. Lipid and Creatinine Adjustment to Evaluate Health Effects of Environmental Exposures. Curr Environ Health Rep. 2017;4(1):44-50. PMID: 28097619
+
+53. Barr DB, Wilder LC, Caudill SP, Gonzalez AJ, Needham LL, Pirkle JL. Urinary creatinine concentrations in the U.S. population: implications for urinary biologic monitoring measurements. Environ Health Perspect. 2005;113(2):192-200. PMID: 15687057
+
+54. James-Todd T, Stahlhut R, Meeker JD, Powell SG, Hauser R, Huang T, et al. Urinary phthalate metabolite concentrations and diabetes among women in the National Health and Nutrition Examination Survey (NHANES) 2001-2008. Environ Health Perspect. 2012;120(9):1307-1313. PMID: 22796563
+
+55. Song Y, Hauser R, Hu FB, Franke AA, Liu S, Sun Q. Urinary concentrations of bisphenol A and phthalate metabolites and weight change: a prospective investigation in US women. Int J Obes (Lond). 2014;38(12):1532-1537. PMID: 24722546
+
+56. Cardenas A, Gold DR, Hauser R, Kleinman KP, Hivert MF, Calafat AM, et al. Plasma Concentrations of Per- and Polyfluoroalkyl Substances at Baseline and Associations with Glycemic Indicators and Diabetes Incidence among High-Risk Adults in the Diabetes Prevention Program Trial. Environ Health Perspect. 2017;125(10):107001. PMID: 28974480
+
 57. Shankar A, Teppala S. Urinary bisphenol A and hypertension in a multiethnic sample of US adults. J Environ Public Health. 2012;2012:481641. PMID: 22363351
-58. Schütze A, Otter R, et al. Additional oxidized and alkyl chain-breakdown metabolites of the plasticizer DINCH in urine after oral dosage to human volunteers. Arch Toxicol. 2017;91(1):179-188. PMID: 26976210
-59. Silva MJ, Samandar E, et al. Quantification of 22 phthalate metabolites in human urine. J Chromatogr B Analyt Technol Biomed Life Sci. 2007;860(1):106-112. PMID: 17997365
-60. Blount BC, Silva MJ, et al. Levels of seven urinary phthalate metabolites in a human reference population. Environ Health Perspect. 2000;108(10):979-982. PMID: 11049818
-61. Judson RS, Houck KA, et al. In vitro screening of environmental chemicals for targeted testing prioritization: the ToxCast project. Environ Health Perspect. 2010;118(4):485-492. PMID: 20368123
-62. Richard AM, Judson RS, et al. ToxCast chemical landscape: paving the road to 21st century toxicology. Chem Res Toxicol. 2016;29(8):1225-1251. PMID: 27367298
+
+58. Schütze A, Otter R, Modick H, Langsch A, Brüning T, Koch HM. Additional oxidized and alkyl chain breakdown metabolites of the plasticizer DINCH in urine after oral dosage to human volunteers. Arch Toxicol. 2017;91(1):179-188. PMID: 26976210
+
+59. Silva MJ, Samandar E, Preau JL Jr, Reidy JA, Needham LL, Calafat AM. Quantification of 22 phthalate metabolites in human urine. J Chromatogr B Analyt Technol Biomed Life Sci. 2007;860(1):106-112. PMID: 17997365
+
+60. Blount BC, Silva MJ, Caudill SP, Needham LL, Pirkle JL, Sampson EJ, et al. Levels of seven urinary phthalate metabolites in a human reference population. Environ Health Perspect. 2000;108(10):979-982. PMID: 11049818
+
+61. Judson RS, Houck KA, Kavlock RJ, Knudsen TB, Martin MT, Mortensen HM, et al. In vitro screening of environmental chemicals for targeted testing prioritization: the ToxCast project. Environ Health Perspect. 2010;118(4):485-492. PMID: 20368123
+
+62. Richard AM, Judson RS, Houck KA, Grulke CM, Volarath P, Thillainadarajah I, et al. ToxCast Chemical Landscape: Paving the Road to 21st Century Toxicology. Chem Res Toxicol. 2016;29(8):1225-1251. PMID: 27367298
+
 63. Davey Smith G, Hemani G. Mendelian randomization: genetic anchors for causal inference in epidemiological studies. Hum Mol Genet. 2014;23(R1):R89-R98. PMID: 25064373
+
 64. Burgess S, Thompson SG. Multivariable Mendelian randomization: the use of pleiotropic genetic variants to estimate causal effects. Am J Epidemiol. 2015;181(4):251-260. PMID: 25632051
+
 65. Samuel VT, Shulman GI. Mechanisms for insulin resistance: common threads and missing links. Cell. 2012;148(5):852-871. PMID: 22385956
+
 66. Rose G. Sick individuals and sick populations. Int J Epidemiol. 1985;14(1):32-38. PMID: 3872850
+
 67. Koch HM, Bolt HM, Angerer J. Di(2-ethylhexyl)phthalate (DEHP) metabolites in human urine and serum after a single oral dose of deuterium-labelled DEHP. Arch Toxicol. 2004;78(3):123-130. PMID: 14576974
+
 68. Hauser R, Calafat AM. Phthalates and human health. Occup Environ Med. 2005;62(11):806-818. PMID: 16234408
+
 69. Aylward LL, Lorber M, Hays SM. Urinary DEHP metabolites and fasting time in NHANES. J Expo Sci Environ Epidemiol. 2011;21(6):615-624. PMID: 21847144
+
 70. Casals-Casas C, Desvergne B. Endocrine disruptors: from endocrine to metabolic disruption. Annu Rev Physiol. 2011;73:135-162. PMID: 21054169
-71. Heindel JJ, Blumberg B, et al. Metabolism disrupting chemicals and metabolic disorders. Reprod Toxicol. 2017;68:3-33. PMID: 27760374
+
+71. Heindel JJ, Blumberg B, Cave M, Machtinger R, Mantovani A, Mendez MA, et al. Metabolism disrupting chemicals and metabolic disorders. Reprod Toxicol. 2017;68:3-33. PMID: 27760374
+
 72. Collins FS, Gray GM, Bucher JR. Toxicology. Transforming environmental health protection. Science. 2008;319(5865):906-907. PMID: 18276874
+
+

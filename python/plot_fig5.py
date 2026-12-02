@@ -62,8 +62,7 @@ for g, (x, y) in tgt_pos.items():
 
 ax.set_xlim(-0.25, 1.25); ax.set_ylim(-1.2, half + 0.2)
 ax.axis("off")
-ax.set_title("Fig 5A. DEHP-family compounds and core targets "
-             "(edge width ∝ active BioAssays; red = nuclear receptors)",
+ax.set_title("Compound–target network (edge width ∝ active BioAssays; red = nuclear receptors)",
              fontsize=11, loc="center", pad=8)
 fig.savefig(os.path.join(OUT, "Fig5A_compound_target_network.png"),
             dpi=300, bbox_inches="tight")
@@ -83,7 +82,8 @@ lib_short = {"KEGG_2021_Human": "KEGG", "WikiPathways_2024_Human": "WikiPathways
              "MSigDB_Hallmark_2020": "Hallmark"}
 
 fig, ax = plt.subplots(figsize=(9.5, 5.8))
-labels = [t[:52] + "…" if len(t) > 52 else t for t in top["term"]]
+import textwrap
+labels = [textwrap.fill(t, 42) for t in top["term"]]
 ax.barh(range(len(top)), top["neglog"],
         color=[lib_colors.get(l, "#888") for l in top["library"]],
         edgecolor="black", lw=0.4)
@@ -91,11 +91,12 @@ ax.set_yticks(range(len(top)))
 ax.set_yticklabels(labels, fontsize=8)
 for i, (_, r) in enumerate(top.iterrows()):
     ax.text(r["neglog"] + 0.3, i, f"n={int(r["overlap"])}", va="center", fontsize=7.5)
+ax.set_xlim(0, top["neglog"].max() + 1.2)
 ax.set_xlabel("-log10(adjusted P)")
 handles = [plt.Rectangle((0, 0), 1, 1, color=v) for v in lib_colors.values()]
 ax.legend(handles, [lib_short[k] for k in lib_colors], frameon=False,
           loc="lower right", fontsize=8)
-ax.set_title("Fig 5B. Pathway enrichment of 70 core targets (background-corrected hypergeometric)",
+ax.set_title("Pathway enrichment of 70 core targets (background-corrected hypergeometric)",
              fontsize=10, loc="left")
 fig.savefig(os.path.join(OUT, "Fig5B_enrichment_barplot.png"),
             dpi=300, bbox_inches="tight")

@@ -82,7 +82,7 @@ python/
 
 ## Notes
 
-- Bayesian kernel machine regression (BKMR) was evaluated during review but is not part of the final analysis (mixture inference relies on qgcomp + WQS).
+- Bayesian kernel machine regression (BKMR) is included as an unweighted sensitivity layer for the DEHP four-metabolite mixture (fixed random subsample n=1,000 for computational feasibility; 3,000 MCMC iterations with variable selection; `R/analysis_bkmr.R`; Table S32). Mixture inference in the main text relies on qgcomp + WQS.
 - Quantile g-computation was fitted on unweighted complete cases; survey-weighted qgcomp/WQS are provided as sensitivity analyses (Tables S9–S10).
 - Weight variable naming: columns named `wt_*_placeholder` are the final analysis weights, not temporary placeholders (the suffix is a legacy artifact from the data-build stage and is kept for column-name compatibility with the shipped analytic dataset). The exposure weight `wt_exposure_blockA_8yr_placeholder` combines the cycle-specific phthalate subsample weights exactly as documented by NHANES: WTSA2YR for 2011–2012 (phthalate subsample A) and WTSB2YR for 2013–2018 (subsample B), divided by 4 to form 8-year weights. Fasting-subsample analyses use WTSAF2YR/4 (`wt_fasting_8yr_placeholder`).
 

@@ -3,8 +3,8 @@
 排版规范（按用户要求）：
 - 标题全部用 Normal 段落 + 手动加粗/字号，禁用内置 Heading 1-4 / Title 样式
   （无折叠三角、无标题前小方块、无 Title 蓝色边线、无段落级大纲折叠）
-- 参考文献 [n] 悬挂缩进：换行文字与正文对齐，[n] 序号外凸
-- 正文段落首行不缩进；正文双倍行距 + 连续行号（EI 投稿要求）；表格单倍行距、无底纹
+- 参考文献 [n] 悬挂缩进：换行文字与正文对齐，序号外凸
+- 正文双倍行距 + 连续行号（EI 投稿要求）；表格单倍行距
 - Table 1/2 以真表格嵌入（表内段落同规范）
 """
 import re
@@ -84,7 +84,8 @@ def para(text, size=12, bold=False, italic=False, align=None, double=True,
     if hanging is not None:
         f.left_indent = hanging
         f.first_line_indent = -hanging
-    # keep_next 不再设置 keep_with_next：它会在 Word 中显示小方块标记
+    if keep_next:
+        f.keep_with_next = True
     if raw:
         r = p.add_run(text)
         r.bold = bold; r.italic = italic
@@ -148,6 +149,7 @@ def md_table(path, font_size=9, header_fill="EEF3F6"):
                 rr.font.name = "Times New Roman"
                 rr._element.rPr.rFonts.set(qn("w:eastAsia"), "SimSun")
             if i == 0:
+                shade(cell, header_fill)
                 for rr in cp.runs:
                     rr.bold = True
     repeat_header(tbl.rows[0])
@@ -218,10 +220,9 @@ while i < len(lines):
              left_indent=Cm(0.5))
         i += 1; continue
 
-    if in_refs and re.match(r"^\d+\.\s", s):   # 参考文献：[n] 悬挂缩进，双倍行距
-        s = re.sub(r"^(\d+)\.\s", r"[\1] ", s)
-        para(s, size=11, double=True, space_after=6,
-             hanging=Cm(0.95))
+    if in_refs and re.match(r"^\d+\.\s", s):   # 参考文献：悬挂缩进
+        para(s, size=11, double=False, space_after=6,
+             hanging=Cm(0.75))
         i += 1; continue
 
     if s.startswith("**[Para") or s.startswith("**[结论句"):
@@ -231,15 +232,15 @@ while i < len(lines):
 
     if s.startswith("**Figure"):
         para(s, size=11, bold=True, space_before=10, space_after=2,
-             keep_next=True, double=True)
+             keep_next=True, double=False)
         i += 1; continue
 
     if s.startswith("(~300 words)"):
         para(s, size=10, italic=True, color=GREY, double=False, space_after=2)
         i += 1; continue
 
-    # 普通正文段落（首行不缩进）
-    para(s, size=12, space_after=6)
+    # 普通正文段落
+    para(s, size=12, space_after=6, first_indent=Cm(0.74))
     i += 1
 
 # ---------- 嵌入真实表格 ----------
@@ -255,7 +256,7 @@ para("Survey-weighted means (SD) or unweighted n (weighted %); eight-year fastin
 para("Table 2. Detection rates and single-exposure associations of 27 EDCs with log-HOMA-IR.",
      size=11, bold=True, space_before=8, space_after=4, keep_next=True, double=False)
 md_table(BASE + r"\Table2_detection_single_exposure.md", font_size=8)
-para("* DEHP metabolite. † Detection rate <70% (also modelled as detected/undetected in sensitivity analyses). "
+para("* DEHP metabolite. † Detection rate <70% (also modeled as detected/undetected in sensitivity analyses). "
      "MHNCH detection derived from the LOD/√2 imputation plateau (LLOD=0.4 ng/mL). "
      "β per 1-unit increase in log-transformed exposure; survey-weighted estimates adjusted for age, sex, "
      "race/ethnicity, PIR, education, BMI, log urinary creatinine, survey cycle. "

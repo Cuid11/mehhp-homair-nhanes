@@ -154,9 +154,9 @@ obese = (d["BMXBMI"] >= 30).values
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
 ax = axes[0]
 ax.scatter(d.loc[~obese, "log_URXMHH"], shap_mehhp[~obese],
-           s=6, alpha=0.35, color="#2980b9", label="Non-obese (BMI<30)")
+           s=6, alpha=0.35, color="#2980b9", label="Non-obese (BMI < 30)")
 ax.scatter(d.loc[obese, "log_URXMHH"], shap_mehhp[obese],
-           s=6, alpha=0.35, color="#c0392b", label="Obese (BMI>=30)")
+           s=6, alpha=0.35, color="#c0392b", label="Obese (BMI ≥ 30)")
 ax.axhline(0, color="k", lw=0.8)
 ax.set_xlabel("log urinary MEHHP (ng/mL)")
 ax.set_ylabel("SHAP value for MEHHP")

@@ -19,7 +19,7 @@ C_POS = "#b2182b"; C_MAIN = "#31547a"
 
 # ---------------- Fig 2: 单暴露森林图 ----------------
 s = pd.read_csv(RES / "single_log_HOMA_IR.csv")
-abbr = pd.read_csv(ROOT / "投稿包" / "tables" / "Table2_detection_single_exposure.csv")[["code", "abbr", "det"]]
+abbr = pd.read_csv(ROOT / "投稿包_源文件存档" / "tables" / "Table2_detection_single_exposure.csv")[["code", "abbr", "det"]]
 s = s.merge(abbr, left_on="exposure", right_on="code", how="left")
 s["lo"] = s["estimate"] - 1.96 * s["se"]; s["hi"] = s["estimate"] + 1.96 * s["se"]
 dehp = {"URXMHH", "URXECP", "URXMOH", "URXMHP"}
@@ -46,12 +46,12 @@ for ax, g in zip(axes, grp_order):
     ax.set_yticks(y); ax.set_yticklabels(labels, fontsize=8)
     ax.set_title(grp_name[g], fontsize=10, fontweight="bold")
     ax.spines[["top", "right"]].set_visible(False)
-axes[0].set_xlim(-0.16, 0.16)
-for ax in axes: ax.set_xlim(-0.16, 0.16)
+for ax in axes:
+    ax.set_xlim(-0.16, 0.16)
+    ax.set_xticks([-0.10, 0.0, 0.10])
+    ax.set_xticklabels(["−0.10", "0.00", "+0.10"], fontsize=8)
 axes[1].set_xlabel("β per log-unit exposure on log HOMA-IR (95% CI)", fontsize=9)
-fig.suptitle("Fig 2. Single-exposure associations with log HOMA-IR (survey-weighted; red: FDR q<0.05)",
-             fontsize=11, fontweight="bold")
-fig.tight_layout(rect=[0, 0, 1, 0.95])
+fig.tight_layout(rect=[0, 0, 1, 0.97])
 fig.savefig(FIGS / "Fig2_forest.png", dpi=300, bbox_inches="tight")
 print("wrote Fig2_forest.png")
 
@@ -77,9 +77,7 @@ for ax, v in zip(axes.flat, ["URXMHH", "URXECP", "URXMOH", "URXMHP"]):
     ax.set_xlabel("log urinary concentration", fontsize=8.5)
     ax.set_ylabel("Δ log HOMA-IR (ref = weighted median)", fontsize=8.5)
     ax.spines[["top"]].set_visible(False)
-fig.suptitle("Fig 3. Restricted cubic spline dose–response of DEHP metabolites (survey-weighted, 3 knots)",
-             fontsize=11, fontweight="bold")
-fig.tight_layout(rect=[0, 0, 1, 0.96])
+fig.tight_layout()
 fig.savefig(FIGS / "Fig3_RCS.png", dpi=300, bbox_inches="tight")
 print("wrote Fig3_RCS.png")
 
@@ -128,7 +126,7 @@ a2.invert_yaxis()
 a2.set_xlabel("Directional weight (red = positive, blue = negative)", fontsize=9)
 a2.set_title("B  DEHP-subset directional weights", fontsize=10, fontweight="bold", loc="left")
 a2.spines[["top", "right"]].set_visible(False)
-fig.suptitle("Fig 4. Mixture analysis: directional cancellation and MEHHP prioritization", fontsize=11, fontweight="bold")
+fig.suptitle("Fig 3. Mixture analysis: directional cancellation and MEHHP prioritization", fontsize=11, fontweight="bold")
 fig.tight_layout(rect=[0, 0, 1, 0.94])
 fig.savefig(FIGS / "Fig4_qgcomp.png", dpi=300, bbox_inches="tight")
 print("wrote Fig4_qgcomp.png")

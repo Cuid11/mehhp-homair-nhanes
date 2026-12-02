@@ -6,8 +6,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-fig, ax = plt.subplots(figsize=(16.6, 5.4))
-ax.set_xlim(0, 16.6); ax.set_ylim(0, 5.4); ax.axis("off")
+fig, ax = plt.subplots(figsize=(16.6, 6.50)  # 2.5:1 = Elsevier GA ratio)
+ax.set_xlim(0, 16.6); ax.set_ylim(0, 6.50); ax.axis("off")
 
 C = {"pop": "#dce9f5", "exp": "#e8f0dc", "mix": "#fdf0d5", "tri": "#fde2e2",
      "mech": "#f0e8f5", "out": "#f8d7da", "edge": "#6c7a89", "txt": "#1a1a1a",
@@ -25,10 +25,10 @@ def arrow(x1, x2, y):
     ax.add_patch(FancyArrowPatch((x1, y), (x2, y), arrowstyle="-|>",
                                  mutation_scale=16, lw=1.6, color=C["edge"]))
 
-ax.text(8.3, 5.14, "MEHHP, an oxidative DEHP metabolite, is the leading phthalate candidate for early insulin resistance",
+ax.text(8.3, 6.24, "MEHHP, an oxidative DEHP metabolite, is the leading phthalate candidate for early insulin resistance",
         ha="center", fontsize=11.5, fontweight="bold", color=C["txt"])
 
-yb, hb = 0.78, 3.72
+yb, hb = 0.88, 5.08
 box(0.25, yb, 2.85, hb, C["pop"], "POPULATION",
     ["NHANES 2011–2018", "2,254 non-diabetic adults", "fasting glucose & insulin",
      "log-HOMA-IR outcome", "survey-weighted", "",

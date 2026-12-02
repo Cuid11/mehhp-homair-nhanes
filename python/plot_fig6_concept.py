@@ -64,7 +64,7 @@ ax.add_patch(FancyArrowPatch((3.0, 0.90 + YOFF), (4.6, 0.90 + YOFF), arrowstyle=
 ax.text(1.1, 0.90 + YOFF, "same data,\nresolved by family", fontsize=8.5, ha="center", va="center", color="#333333")
 ax.text(6.2, 1.05 + YOFF, "ψ = +0.019 (−0.012, +0.049)", fontsize=10.5, fontweight="bold", color=C_POS)
 ax.text(6.2, 0.72 + YOFF, "directionally positive; MEHHP carries 90% of the positive weight", fontsize=9, color="#333333")
-ax.text(6.2, 0.42 + YOFF, "Δψ vs pooled = 0.067 (one-sided p=0.028) → MEHHP prioritized", fontsize=8.5, style="italic", color="#555555")
+ax.text(6.2, 0.42 + YOFF, "Δψ vs pooled = +0.067 (two-sided p=0.056): suggestive, MEHHP prioritized", fontsize=8.5, style="italic", color="#555555")
 
 # ---------- Lane 4: independent triangulation ----------
 lane(0.15, 1.35, "4  Independent triangulation (machine learning, nested cross-validation)")
@@ -72,7 +72,7 @@ ax.text(1.1, 0.72, "same metabolite,\nthird method", fontsize=8.5, ha="center", 
 ax.add_patch(FancyArrowPatch((3.0, 0.72), (4.6, 0.72), arrowstyle="-|>", mutation_scale=14, lw=1.5, color=C_EDGE))
 ax.text(6.2, 0.90, "TreeSHAP: MEHHP ranked 1st within the DEHP family", fontsize=10.5, fontweight="bold", color=C_POS)
 ax.text(6.2, 0.58, "yet ΔAUC = −0.005 (excludes ≥0.01): no individual-level prediction gain", fontsize=9, color="#333333")
-ax.text(6.2, 0.30, "obesity interaction reproduced: 32% larger MEHHP attribution in non-obese", fontsize=8.5, style="italic", color="#555555")
+ax.text(6.2, 0.30, "obesity interaction reproduced (+32% attribution in non-obese)", fontsize=8.5, style="italic", color="#555555")
 
 fig.suptitle("Index construction determines whether a within-class signal is detectable",
              fontsize=12, fontweight="bold", y=0.985)

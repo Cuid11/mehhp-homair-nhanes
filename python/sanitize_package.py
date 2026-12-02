@@ -43,6 +43,14 @@ def clean_docx(path, author):
                 txt = re.sub(r"<Application>.*?</Application>", "<Application>Microsoft Office Word</Application>", txt)
                 txt = re.sub(r"<Company>.*?</Company>", "<Company></Company>", txt)
                 data = txt.encode("utf-8")
+            elif item.filename == "word/styles.xml":
+                txt = data.decode("utf-8")
+                # 剥除 Title 样式定义自带的蓝色底边线（无段落使用该样式，属定义级清理）
+                m = re.search(r'<w:style [^>]*w:styleId="Title".*?</w:style>', txt, re.S)
+                if m:
+                    blk = re.sub(r"<w:pBdr>.*?</w:pBdr>", "", m.group(0), flags=re.S)
+                    txt = txt.replace(m.group(0), blk)
+                data = txt.encode("utf-8")
             zout.writestr(item, data)
     shutil.move(tmp, path)
 

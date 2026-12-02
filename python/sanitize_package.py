@@ -18,6 +18,7 @@ DOCX_META = {
 
 def clean_docx(path, author):
     # --- core properties ---
+    import datetime
     doc = Document(path)
     cp = doc.core_properties
     cp.author = author
@@ -28,6 +29,9 @@ def clean_docx(path, author):
     cp.keywords = ""
     cp.category = ""
     cp.revision = 1
+    ts = datetime.datetime(2026, 12, 2, 9, 0, 0, tzinfo=datetime.timezone.utc)
+    cp.created = ts           # 覆盖 python-docx 默认模板自带的 2013 年时间戳
+    cp.modified = ts
     doc.save(path)
     # --- app.xml: Application / Company ---
     tmp = path + ".tmp"

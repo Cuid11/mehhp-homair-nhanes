@@ -84,8 +84,7 @@ def para(text, size=12, bold=False, italic=False, align=None, double=True,
     if hanging is not None:
         f.left_indent = hanging
         f.first_line_indent = -hanging
-    if keep_next:
-        f.keep_with_next = True
+    # keep_next 不再设置 keep_with_next：它会在 Word 中显示小方块标记
     if raw:
         r = p.add_run(text)
         r.bold = bold; r.italic = italic

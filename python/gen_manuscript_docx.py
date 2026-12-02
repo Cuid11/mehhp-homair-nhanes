@@ -3,8 +3,8 @@
 排版规范（按用户要求）：
 - 标题全部用 Normal 段落 + 手动加粗/字号，禁用内置 Heading 1-4 / Title 样式
   （无折叠三角、无标题前小方块、无 Title 蓝色边线、无段落级大纲折叠）
-- 参考文献 [n] 悬挂缩进：换行文字与正文对齐，序号外凸
-- 正文双倍行距 + 连续行号（EI 投稿要求）；表格单倍行距
+- 参考文献 [n] 悬挂缩进：换行文字与正文对齐，[n] 序号外凸
+- 正文段落首行不缩进；正文双倍行距 + 连续行号（EI 投稿要求）；表格单倍行距、无底纹
 - Table 1/2 以真表格嵌入（表内段落同规范）
 """
 import re
@@ -149,7 +149,6 @@ def md_table(path, font_size=9, header_fill="EEF3F6"):
                 rr.font.name = "Times New Roman"
                 rr._element.rPr.rFonts.set(qn("w:eastAsia"), "SimSun")
             if i == 0:
-                shade(cell, header_fill)
                 for rr in cp.runs:
                     rr.bold = True
     repeat_header(tbl.rows[0])
@@ -220,9 +219,10 @@ while i < len(lines):
              left_indent=Cm(0.5))
         i += 1; continue
 
-    if in_refs and re.match(r"^\d+\.\s", s):   # 参考文献：悬挂缩进
-        para(s, size=11, double=False, space_after=6,
-             hanging=Cm(0.75))
+    if in_refs and re.match(r"^\d+\.\s", s):   # 参考文献：[n] 悬挂缩进，双倍行距
+        s = re.sub(r"^(\d+)\.\s", r"[\1] ", s)
+        para(s, size=11, double=True, space_after=6,
+             hanging=Cm(0.95))
         i += 1; continue
 
     if s.startswith("**[Para") or s.startswith("**[结论句"):
@@ -232,15 +232,15 @@ while i < len(lines):
 
     if s.startswith("**Figure"):
         para(s, size=11, bold=True, space_before=10, space_after=2,
-             keep_next=True, double=False)
+             keep_next=True, double=True)
         i += 1; continue
 
     if s.startswith("(~300 words)"):
         para(s, size=10, italic=True, color=GREY, double=False, space_after=2)
         i += 1; continue
 
-    # 普通正文段落
-    para(s, size=12, space_after=6, first_indent=Cm(0.74))
+    # 普通正文段落（首行不缩进）
+    para(s, size=12, space_after=6)
     i += 1
 
 # ---------- 嵌入真实表格 ----------

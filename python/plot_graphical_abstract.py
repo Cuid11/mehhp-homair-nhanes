@@ -44,8 +44,8 @@ box(6.75, yb, 3.0, hb, C["mix"], "MIXTURE ANALYSIS",
      "effect concentrated in", "non-obese adults",
      "P for interaction = 0.007"])
 box(10.2, yb, 3.0, hb, C["tri"], "TRIANGULATION",
-    ["3 independent methods rank", "MEHHP 1st in DEHP family:",
-     "regression · qgcomp ·", "TreeSHAP (nested CV)", "",
+    ["4 independent methods rank", "MEHHP 1st in DEHP family:",
+     "regression · qgcomp ·", "TreeSHAP · BKMR", "",
      "yet no clinical prediction", "gain: ΔAUC −0.005,", "excludes ≥0.01 —",
      "population-level effect"])
 box(13.65, yb, 2.7, hb, C["mech"], "MECHANISM",

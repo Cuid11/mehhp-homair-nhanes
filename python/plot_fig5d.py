@@ -37,8 +37,9 @@ for yi, (fc, p) in enumerate(zip(sig["log2FoldChange"], sig["padj"])):
     ax.text(xt, yi, f"{fc:+.2f}", va="center",
             ha="left" if fc >= 0 else "right", fontsize=6.5, color="#444444")
 ax.axvline(0, color="black", lw=0.8)
+ax.set_xlim(sig["log2FoldChange"].min() - 1.2, sig["log2FoldChange"].max() + 0.9)
 ax.set_xlabel("log2 fold-change (MEHP vs DMSO, human liver organoids)", fontsize=9)
-ax.set_title(f"Fig 5D. Organoid validation (GSE293605)\n"
+ax.set_title(f"Organoid validation (GSE293605): "
              f"{n_core_sig}/{n_core_match} core-set targets differentially expressed at padj<0.05\n"
              f"({ns_sig}/{n_match} incl. literature-seed set; red = seed; * = insulin signalling axis)",
              fontsize=9.5, fontweight="bold")

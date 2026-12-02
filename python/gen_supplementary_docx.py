@@ -92,8 +92,24 @@ def emit_table(rows):
     repeat_header(tbl.rows[0])
     para("", size=6, space_after=2)
 
+FIG_MAP = {
+    "FigS1_subgroup_forest.png": r"D:\投稿\网络毒理学\网络毒理学\nhanes_matrix_out\figs\FigS1_subgroup_forest.png",
+    "FigS2_ML_early_IR.png": r"D:\投稿\网络毒理学\网络毒理学\投稿包_源文件存档\figures_old\FigS2_ML_early_IR.png",
+    "FigS3_SHAP_MEHHP_obesity.png": r"D:\投稿\网络毒理学\网络毒理学\投稿包_源文件存档\figures_old\FigS3_SHAP_MEHHP_obesity.png",
+    "FigS4_directional_cancellation_simulation.png": r"D:\投稿\网络毒理学\网络毒理学\投稿包_源文件存档\figures_old\FigS4_directional_cancellation_simulation.png",
+}
+FIG_RE = re.compile(r"\s*File:\s*`figures/(FigS[^`]+\.png)`\.?\s*")
+
+def add_figure(png_name):
+    path = FIG_MAP[png_name]
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.paragraph_format.space_before = Pt(4); p.paragraph_format.space_after = Pt(6)
+    p.add_run().add_picture(path, width=Cm(15.5))
+
 lines = open(SRC, encoding="utf-8").read().splitlines()
 i = 0
+n_fig = 0
 while i < len(lines):
     ln = lines[i]
     s = ln.strip()
@@ -113,8 +129,15 @@ while i < len(lines):
     elif s in ("---", ""):
         pass
     else:
-        para(s)
+        m = FIG_RE.search(s)
+        if m:
+            s = FIG_RE.sub("", s).rstrip()
+            para(s, keep_next=True)
+            add_figure(m.group(1))
+            n_fig += 1
+        else:
+            para(s)
     i += 1
 
 doc.save(OUT)
-print("saved", OUT)
+print("saved", OUT, "| figures embedded:", n_fig)

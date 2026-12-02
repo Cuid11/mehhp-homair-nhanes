@@ -11,7 +11,7 @@ fig = plt.figure(figsize=(11.5, 6.8))
 axL = fig.add_axes([0.02, 0.03, 0.46, 0.90])
 axR = fig.add_axes([0.52, 0.03, 0.46, 0.90])
 for ax in (axL, axR):
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
+    ax.set_xlim(0, 1); ax.set_ylim(-0.02, 1.04); ax.axis("off")
 
 def box(ax, x, y, w, h, text, fc="#f2f5f9", ec="#31547a", fs=8.0, bold=False, tc="black"):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.012",
@@ -55,7 +55,7 @@ axR.text(0.02, 0.995, "B", fontsize=13, fontweight="bold", va="top")
 tiers = [
     ("Tier 1  Single-exposure screening", "27 EDCs → survey-weighted linear models\nBH-FDR within chemical class\n→ MEHHP positive (q=0.012); MECPP/MEOHP q=0.064", "#dce9f5"),
     ("Tier 2  Dose–response", "Restricted cubic splines (3 knots)\n→ MEHHP near-monotonic positive", "#dce9f5"),
-    ("Tier 3  Mixture analysis", "Quantile g-computation (4 classes)\n→ all-phthalate ψ≈0 (directional cancellation)\n→ MEHHP carries 90% positive weight", "#dce9f5"),
+    ("Tier 3  Mixture analysis", "Quantile g-computation (4 classes)\n→ all-phthalate ψ=−0.049 (null-to-inverse; cancellation)\n→ MEHHP carries 90% positive weight", "#dce9f5"),
     ("Tier 4  Mechanistic prioritization", "PubChem BioAssays (929 assays, 830 pairs)\n→ 70 core targets; NR / lipid / inflammatory pathways\n→ GSE293605 liver-organoid validation", "#f0e8f5"),
 ]
 y = 0.845
@@ -66,7 +66,7 @@ for i, (t1, t2, fc) in enumerate(tiers):
         arrow(axR, 0.36, y + 0.155 + 0.026, y + 0.155)
     y -= 0.212
 # side annotations: key outputs
-outs = ["Fig. 2, Table 2", "Fig. 3", "Fig. 4", "Fig. 5"]
+outs = ["Fig. 2, Table 2", "Fig. 2", "Fig. 3", "Fig. 4"]
 yy = 0.845
 for o in outs:
     axR.text(0.70, yy + 0.075, o, fontsize=8, color="#7a1f1f", ha="left", va="center",

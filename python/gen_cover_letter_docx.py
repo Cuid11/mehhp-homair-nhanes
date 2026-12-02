@@ -56,12 +56,9 @@ def add_para(doc, s, bold=False, size=12, space_before=0):
             r.bold = True
     return p
 
-# --- Cover_Letter.docx：信体 + Highlights ---
+# --- Cover_Letter.docx：纯信体（Highlights 单独成文，EI 有独立上传栏位） ---
 doc = new_doc()
 for s in letter_lines:
-    add_para(doc, s)
-add_para(doc, "Highlights", bold=True, size=13, space_before=12)
-for s in hl_lines:
     add_para(doc, s)
 doc.save(OUT_LETTER)
 print("saved", OUT_LETTER)

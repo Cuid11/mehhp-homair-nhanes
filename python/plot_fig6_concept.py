@@ -80,7 +80,7 @@ ax.text(4.8, 2.86, "Δψ vs pooled = +0.067 (two-sided p=0.056):\nsuggestive, ME
         fontsize=8, style="italic", color="#555555", va="center", linespacing=1.25)
 
 # ---------- Lane 4: independent triangulation ----------
-lane(0.55, 1.80, "4  Independent triangulation (machine learning, nested cross-validation)")
+lane(0.55, 1.80, "4  Independent triangulation (TreeSHAP + BKMR)")
 ax.text(1.35, 1.40, "independent method\nfamilies (TreeSHAP + BKMR)", fontsize=8.5,
         ha="center", va="center", color="#333333")
 ax.add_patch(FancyArrowPatch((2.7, 1.40), (4.2, 1.40), arrowstyle="-|>",

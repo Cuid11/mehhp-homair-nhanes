@@ -2,7 +2,7 @@
 
 Analysis code for the manuscript:
 
-> **Within-family mixture resolution identifies the DEHP metabolite MEHHP as a survey-weighted insulin-resistance signal in US adults**
+> **Within-family resolution of phthalate mixtures identifies the DEHP metabolite MEHHP as a survey-weighted insulin-resistance signal in US adults**
 
 Dong Cui†, Xiangyu Ma†, Jingbin Zhang, Yuan Kong*, Hao Yu* — Department of Endocrinology, General Hospital of Northern Theater Command
 

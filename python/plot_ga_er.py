@@ -75,10 +75,11 @@ ax.text(cx, 160, "signal recovered within family", fontsize=10, ha="center", col
 cx = (P3[0] + P3[1]) / 2
 title(cx, 466, "TRIANGULATION CONFIRMS", C_TRI)
 badges = ["design-based\nregression", "directional\nqgcomp", "out-of-fold\nTreeSHAP", "BKMR\nPIP"]
-bw2, bh2 = 92, 56
-bx = cx - 2 * bw2 - 30
+bw2, bh2 = 88, 56
+gap = 16
+bx = P3[0] + ((P3[1] - P3[0]) - (4 * bw2 + 3 * gap)) / 2  # 总宽 400 <= 栏宽 403，居中不出框
 for i, b in enumerate(badges):
-    x = bx + i * (bw2 + 20)
+    x = bx + i * (bw2 + gap)
     box(x, 330, bw2, bh2, "#eef7ee", C_TRI, lw=1.3, r=8)
     ax.text(x + bw2 / 2, 358, b, fontsize=8.4, ha="center", va="center", color=C_TXT)
 ax.text(cx, 296, "same within-family ranking", fontsize=10, ha="center", color="#555")

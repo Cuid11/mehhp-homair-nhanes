@@ -74,6 +74,7 @@ python/
   plot_fig5.py                 # Figures 5A–C (network, enrichment, seed recovery)
   plot_fig5d.py                # Figure 5D (GEO validation)
   plot_graphical_abstract.py
+  plot_ga_er.py                # Graphical abstract (Environmental Research version, 1328x531)
 ```
 
 ## Requirements

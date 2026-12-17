@@ -22,10 +22,10 @@ def lane(y, h, title):
                                 boxstyle="round,pad=0.06", fc=C_BOX, ec=C_EDGE, lw=1.0))
     ax.text(BOX_L + 0.3, y + h - 0.32, title, fontsize=10, fontweight="bold", va="center")
 
-def bar(x, y0, val, vmax, color, label):
+def bar(x, y0, val, vmax, color, label, alpha=0.88):
     h = 0.52 * abs(val) / vmax
     yb = y0 if val >= 0 else y0 - h
-    ax.add_patch(plt.Rectangle((x, yb), 0.52, h, fc=color, ec="none", alpha=0.88))
+    ax.add_patch(plt.Rectangle((x, yb), 0.52, h, fc=color, ec="none", alpha=alpha))
     ax.text(x + 0.26, y0 + (h + 0.10 if val >= 0 else -(h + 0.16)), label,
             ha="center", fontsize=7.6, fontweight="bold", color=color)
 
@@ -33,16 +33,21 @@ def bar(x, y0, val, vmax, color, label):
 lane(6.75, 1.75, "1  Single-exposure signals (survey-weighted β, real estimates)")
 y0 = 7.28
 ax.axhline(y0, xmin=0.045, xmax=0.60, color="#999999", lw=0.8)
-sigs = [("MEHHP", 0.055, C_POS, "q=0.012"), ("MEOHP", 0.041, C_POS, "q=0.064"),
-        ("MECPP", 0.039, C_POS, "q=0.064"), ("MCNP", -0.042, C_NEG, ""),
-        ("MEP", -0.031, C_NEG, "q=0.023")]
+# last column flags significance: non-significant bars are faded and labeled n.s.
+sigs = [("MEHHP", 0.055, C_POS, "q=0.012", True), ("MEOHP", 0.041, C_POS, "q=0.064", True),
+        ("MECPP", 0.039, C_POS, "q=0.064", True), ("MCNP", -0.042, C_NEG, "q=0.106 (n.s.)", False),
+        ("MEP", -0.031, C_NEG, "q=0.023", True)]
 vmax = 0.075
-for i, (lab, v, c, q) in enumerate(sigs):
+for i, (lab, v, c, q, sigf) in enumerate(sigs):
     x = 1.0 + i * 1.15
-    bar(x, y0, v, vmax, c, lab)
-    if q:
+    bar(x, y0, v, vmax, c, lab, alpha=0.88 if sigf else 0.40)
+    if v >= 0:
         ax.text(x + 0.26, y0 + 0.52 * abs(v) / vmax + 0.24, q,
                 ha="center", fontsize=6.8, color=c)
+    else:
+        # negative bars: label just above the axis, centred on the bar
+        ax.text(x + 0.26, y0 + 0.14, q, ha="center", fontsize=6.8,
+                color=c if sigf else "#8a8a8a")
 ax.text(7.6, y0 + 0.32, "opposite directions\nwithin one chemical class",
         fontsize=8.5, style="italic", color="#333333", va="center", ha="left")
 
@@ -76,7 +81,7 @@ ax.text(4.8, 2.86, "Δψ vs pooled = +0.067 (two-sided p=0.056):\nsuggestive, ME
 
 # ---------- Lane 4: independent triangulation ----------
 lane(0.55, 1.80, "4  Independent triangulation (machine learning, nested cross-validation)")
-ax.text(1.35, 1.40, "same metabolite,\nthird method", fontsize=8.5,
+ax.text(1.35, 1.40, "independent method\nfamilies (TreeSHAP + BKMR)", fontsize=8.5,
         ha="center", va="center", color="#333333")
 ax.add_patch(FancyArrowPatch((2.7, 1.40), (4.2, 1.40), arrowstyle="-|>",
                              mutation_scale=14, lw=1.5, color=C_EDGE))

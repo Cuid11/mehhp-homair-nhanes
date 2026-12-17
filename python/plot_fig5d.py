@@ -41,7 +41,7 @@ ax.set_xlim(sig["log2FoldChange"].min() - 1.2, sig["log2FoldChange"].max() + 0.9
 ax.set_xlabel("log2 fold-change (MEHP vs DMSO, human liver organoids)", fontsize=9)
 ax.set_title(f"Organoid validation (GSE293605): "
              f"{n_core_sig}/{n_core_match} core-set targets differentially expressed at padj<0.05\n"
-             f"({ns_sig}/{n_match} incl. literature-seed set; red = seed; * = insulin signalling axis)",
+             f"({ns_sig}/{n_match} incl. literature-seed set; red = seed; * = insulin signaling axis)",
              fontsize=9.5, fontweight="bold")
 ax.spines[["top", "right"]].set_visible(False)
 fig.tight_layout()

@@ -2,7 +2,7 @@
 
 Analysis code for the manuscript:
 
-> **Oxidative DEHP metabolites, particularly MEHHP, are associated with insulin resistance in non-diabetic US adults: a four-tier population–mixture–toxicology analysis of NHANES 2011–2018**
+> **Within-family mixture resolution identifies the DEHP metabolite MEHHP as a survey-weighted insulin-resistance signal in US adults**
 
 Dong Cui†, Xiangyu Ma†, Jingbin Zhang, Yuan Kong*, Hao Yu* — Department of Endocrinology, General Hospital of Northern Theater Command
 
@@ -12,7 +12,7 @@ Four-tier framework:
 
 1. **Survey-weighted single-exposure analysis** of 25 endocrine-disrupting chemicals (PFAS, phenols/parabens, phthalate metabolites) against log-HOMA-IR in 2,254 non-diabetic adults (NHANES 2011–2018), with Benjamini–Hochberg FDR control within chemical class.
 2. **Restricted cubic spline** dose–response characterization for DEHP metabolites.
-3. **Quantile g-computation** mixture analysis with directional weights (DEHP subset, all-phthalate, PFAS, phenols/parabens), plus survey-weighted qgcomp and WQS regression as sensitivity analyses. **Independent-cycle replication** (added 2026-12-01): the primary single-exposure models were re-estimated in NHANES 2005–2010 (n=1,651, non-overlapping cycles); MEHHP replicated at β=0.064 (P=2.3×10⁻⁴), two-period pooled β=0.060 (P=2.6×10⁻⁷, I²=0%) (Table S19). **Machine-learning layer** (added 2026-12-01): LightGBM with nested CV predicting early insulin resistance (HOMA-IR >2.6); out-of-fold TreeSHAP ranks MEHHP first among DEHP metabolites (7th of 27 exposures overall), while the chemical panel adds no incremental AUC over clinical covariates (ΔAUC −0.005) (Table S20, Supplementary Fig. S2). **Robustness extensions** (added 2026-12-01): E-values for unmeasured confounding of the MEHHP association (point 1.36, CI limit 1.22; Table S21); DEHP-only panel ML rerun (Table S22); continuous-outcome ML (Table S23); obesity-stratified MEHHP SHAP attribution (Supplementary Fig. S3); second cis-MR outcome, MAGIC fasting insulin — liver NR3C2 FDR-significant (Table S24).
+3. **Quantile g-computation** mixture analysis with directional weights (DEHP subset, all-phthalate, PFAS, phenols/parabens), plus survey-weighted qgcomp and WQS regression as sensitivity analyses. **Independent-cycle replication** (added 2026-12-01): the primary single-exposure models were re-estimated in NHANES 2005–2010 (n=1,651, non-overlapping cycles); MEHHP replicated at β=0.064 (P=2.3×10⁻⁴), two-period pooled β=0.060 (P=2.6×10⁻⁷, I²=0%) (Table S19). **Machine-learning layer** (added 2026-12-01): LightGBM with nested CV predicting early insulin resistance (HOMA-IR >2.6); out-of-fold TreeSHAP ranks MEHHP first among DEHP metabolites (7th of 27 exposures overall), while the chemical panel adds no incremental AUC over clinical covariates (ΔAUC −0.005) (Table S20, Supplementary Fig. S2). **Robustness extensions** (added 2026-12-01): E-values for unmeasured confounding of the MEHHP association (point 1.36, CI limit 1.22; Table S21); DEHP-only panel ML rerun (Table S22); continuous-outcome ML (Table S23); obesity-stratified MEHHP SHAP attribution (Supplementary Fig. S3); second cis-MR outcome, MAGIC fasting insulin — liver NR3C2 FDR-significant (Table S24). **Exposure-trend analysis** (added 2026-12-17): survey-weighted geometric means and design-based trend tests across the four cycles for eight urinary biomarkers plus ΣDEHP molar sum (Table S37); DEHP metabolites declined 20–45% across 2011–2018 while the DINCH substitute marker MHNCH rose +154%, documenting the plasticizer-substitution transition within the study window.
 4. **Computational toxicology**: experimental BioAssay target spectrum (Tox21/ToxCast via PubChem), background-corrected pathway enrichment, and external transcriptomic validation in MEHP-treated human liver organoids (GSE293605). Three bounding layers added 2026-12-01: (i) ChEMBL/Tox21 in-vitro potency vs human urinary exposure (margin-of-exposure, Table S16); (ii) liver cell-type localization in the Human Protein Atlas single-cell consensus (Table S18); (iii) target-level cis-Mendelian randomization, GTEx v10 lead cis-eQTLs (eQTL Catalogue) against FinnGen R12 type 2 diabetes (Table S17). Qualitative replication in a second transcriptome (GSE160826, MEHP-treated HepG2).
 
 ## Data sources (all public)
@@ -49,7 +49,8 @@ python/
   run_subgroup_analysis.py     # subgroup / interaction analyses
   run_network_tox_ctd.py       # compound–target spectrum from PubChem BioAssay
   run_target_spectrum_pubchem.py
-  plot_fig6_concept.py          # Fig 6: directional-cancellation concept figure
+  plot_fig6_concept.py          # Figure 1: index-construction concept figure
+  run_trend_s37.py              # Table S37: survey-weighted exposure trends, 2011-2018 (design-based Taylor linearization)
   analyze_chembl_moe2.py        # Table S16: ChEMBL potency vs urinary exposure (MoE)
   fetch_chembl_pages.py         #   helper: paginated ChEMBL fetch
   analyze_singlecell_liver.py   # Table S18: HPA liver cell-type enrichment of core targets

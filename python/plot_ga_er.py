@@ -59,7 +59,8 @@ xs = cx - 1.5 * xw - 20
 for i, (nm, ec, fc, hh) in enumerate(fam):
     x = xs + i * (xw + 20)
     box(x, 300, xw, 108, fc, ec, lw=2.0 if i == 0 else 1.2)
-    ax.text(x + xw / 2, 392, nm, fontsize=10.5, ha="center", va="center",
+    ty = 392 if i == 0 else 354  # 灰框无 ψ 行，文字垂直居中
+    ax.text(x + xw / 2, ty, nm, fontsize=10.5, ha="center", va="center",
             color=C_FAM if i == 0 else "#666", fontweight="bold" if i == 0 else "normal")
 ax.text(xs + xw / 2, 340, "\u03c8 = +0.019", fontsize=10.5, ha="center", color=C_TXT)
 # MEHHP weight bar
